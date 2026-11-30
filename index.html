@@ -2,16 +2,380 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow">
-<title>Valentino Orciuolo</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Valentino Orciuolo, produttore audio e musicale a Roma</title>
+<meta name="description" content="Valentino Orciuolo, produttore audio e musicale a Roma. Canzoni, podcast, colonne sonore e documentari audio, dall'idea all'uscita. Studio a Centocelle.">
+<link rel="canonical" href="https://valentinoorciuolo.com/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Valentino Orciuolo, produttore audio e musicale">
+<meta property="og:description" content="Canzoni, podcast e racconti, dall'idea all'uscita. Studio a Centocelle, Roma.">
+<meta property="og:url" content="https://valentinoorciuolo.com/">
+<meta property="og:image" content="https://valentinoorciuolo.com/images/4tracce-s1.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Valentino Orciuolo","jobTitle":"Produttore audio e musicale","url":"https://valentinoorciuolo.com/","email":"valentino.orciuolo@gmail.com","sameAs":["https://www.instagram.com/vigoplays/"],"workLocation":{"@type":"Place","name":"Centocelle, Roma"}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-html,body{height:100%;margin:0}
-body{display:grid;place-items:center;background:#1d0f1c;color:#ffe9d2;font-family:Poppins,system-ui,sans-serif;text-align:center;padding:24px}
-h1{font-weight:600;font-size:clamp(28px,6vw,48px);margin:0 0 8px}
-p{margin:0 0 20px;opacity:.75}
-a{color:#ffb04a}
+:root{--bg:#1a0f14;--panel:#2a1820;--line:#4a2a38;--ink:#fbf1ea;--mute:#e0c4c8;--plum:#1a0f14;--amber:#C9AE7E;--vermilion:#F65058;--magenta:#F65058;--font:'Poppins','Helvetica Neue',Arial,sans-serif;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+html{background:#1a0f14}
+body{position:relative;background-color:#1a0f14;background-image:url(images/grain.png),linear-gradient(180deg,#1a0f14 0%,#2a121c 18%,#3d1828 32%,#3a1a22 50%,#4a1e30 66%,#2a1418 84%,#1a0f14 100%);background-size:240px 240px,100% 100%;background-blend-mode:soft-light,normal;background-blend-mode:overlay,normal;color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.5;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid #fff;outline-offset:3px;border-radius:8px}
+.grain::after{content:"";position:absolute;inset:0;background:url(images/grain.png) 0 0/256px 256px;mix-blend-mode:overlay;opacity:.85;pointer-events:none;z-index:2}
+.wrap{max-width:720px;margin:0 auto;padding:0 14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border-radius:3px;background:#1a0f14;color:var(--ink);font-weight:600;font-size:15px;border:0;cursor:pointer}
+.btn.light{background:var(--ink);color:var(--plum)}
+.btn.line{background:transparent;color:var(--plum);border:1.5px solid var(--plum)}
+
+/* testata */
+.top{display:flex;justify-content:space-between;align-items:center;padding:14px 16px 10px;max-width:720px;margin:0 auto}
+.top b{white-space:nowrap;font-size:18px;font-weight:600;letter-spacing:-.01em}
+.top span{text-align:right;font-size:11px;color:var(--mute);letter-spacing:.06em;text-transform:uppercase}
+
+/* strillone */
+.hot{position:relative;margin:6px 12px 0;border-radius:3px;background:linear-gradient(120deg,#F65058,#6a2a48);color:#1a0f14;display:block}
+.hot img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:50% 50%}
+.hot .bar{position:relative;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px 18px}
+.hot .tag{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+.hot .partners{display:block;font-size:11px;font-weight:500;opacity:.8;margin-top:4px}
+.hot strong{display:block;font-size:30px;line-height:1;font-weight:600;letter-spacing:-.02em;margin-top:4px}
+@media (min-width:760px){.hot{max-width:720px;margin:6px auto 0;display:grid;grid-template-columns:1fr 1fr}.hot img{height:100%}.hot .bar{flex-direction:column;align-items:flex-start;justify-content:flex-end}.hot .partners{display:block;font-size:11px;font-weight:500;opacity:.8;margin-top:4px}
+.hot strong{font-size:44px}}
+
+/* fasce */
+.bands{margin:38px 0 10px;display:flex;flex-direction:column}
+.band{border:0;padding:0;width:100%;text-align:left;cursor:pointer;font:inherit;position:relative;display:block;height:clamp(230px,62vw,420px);margin-top:-34px;overflow:hidden;clip-path:polygon(0 12%,100% 0,100% 88%,0 100%);color:var(--ink)}
+.band:nth-child(even){clip-path:polygon(0 0,100% 12%,100% 100%,0 88%)}
+.band:first-child{margin-top:0}
+.band[data-detail="latana"] .ri{width:84px;top:26%;right:4%}
+.band .bg.fix{top:0!important;height:100%!important;transform:none!important}
+.band .bg{position:absolute;left:0;right:0;top:-18%;height:136%;width:100%;object-fit:cover;will-change:transform}
+.band .bgtxt{position:absolute;inset:-18% -10%;display:flex;align-items:center;justify-content:center;font-size:clamp(90px,30vw,230px);font-weight:600;line-height:.85;letter-spacing:-.04em;opacity:.22;white-space:nowrap;will-change:transform}
+.band .shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(23,10,18,.78),rgba(23,10,18,.1) 70%)}
+.band .lbl{position:absolute;left:20px;bottom:22%;z-index:3;display:flex;flex-direction:column;gap:2px}
+.band:nth-child(even) .lbl{bottom:16%}
+.band .cat{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;opacity:.9}
+.band .ti{font-size:clamp(30px,9vw,58px);font-weight:600;line-height:1;letter-spacing:-.02em}
+.band .act{margin-top:10px;align-self:flex-start;font-size:13px;font-weight:600;padding:8px 16px;border-radius:3px;background:var(--ink);color:var(--plum)}
+.band .who{font-size:13px;opacity:.85;margin-top:2px}
+
+/* sezioni */
+h2{font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin:34px 4px 12px}
+.doors{display:grid;grid-template-columns:1fr;gap:12px}
+@media (min-width:620px){.doors{grid-template-columns:1fr 1fr}}
+.door{position:relative;overflow:hidden;min-height:170px;border-radius:3px;padding:18px;text-align:left;cursor:pointer;border:0;display:flex;flex-direction:column;justify-content:flex-end;color:var(--plum)}
+.door>*{position:relative;z-index:3}
+.door .t{font-size:27px;font-weight:600;line-height:1.05;letter-spacing:-.01em}
+.door svg{position:absolute;right:-14px;top:-14px;width:120px;height:120px;stroke:currentColor;fill:none;stroke-width:1.4;opacity:.28;stroke-linecap:round;stroke-linejoin:round;z-index:1}
+.d1{background:#C9AE7E;color:#1a0f14}
+.d3{background:#F65058;color:#1a0f14}
+.contact{color:var(--ink);margin-top:14px;position:relative;overflow:hidden;border-radius:3px;padding:22px 18px;background:#6a2a48;display:flex;flex-direction:column;gap:12px}
+.contact>*{position:relative;z-index:3}
+.contact b{font-size:30px;line-height:1.05;font-weight:600;letter-spacing:-.02em}
+.cta{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cta .btn{width:100%;min-height:62px;font-size:17px;border-radius:3px}
+.cta .wa{background:#C9AE7E;color:#1a0f14}
+.cta .msg{background:#F65058;color:#1a0f14}
+.note{font-size:12px;color:var(--mute)}
+.note a,.l{text-decoration:underline;text-underline-offset:3px}
+.also{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.also button{position:relative;overflow:hidden;border:0;border-radius:3px;aspect-ratio:1/1.05;padding:12px;text-align:left;cursor:pointer;display:flex;flex-direction:column;justify-content:flex-end;background:rgba(255,244,234,.06);border:1px solid var(--line);color:var(--ink)}
+.also button>*{position:relative;z-index:3}
+.also b{font-size:16px;font-weight:600;line-height:1.1}
+.also svg{position:absolute;right:8px;top:8px;width:46px;height:46px;stroke:var(--amber);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;opacity:.9;z-index:1}
+.ri{--i1:#F65058;--i2:#C9AE7E;--bm:normal;isolation:isolate}
+.ri .la{fill:var(--i1);stroke:var(--i1);stroke-linecap:butt}
+.ri .lb{fill:var(--i2);stroke:var(--i2);stroke-linecap:butt}
+.ri .la,.ri .lb{mix-blend-mode:multiply}
+.ri.screen{--bm:screen}
+.band .ri{position:absolute;right:6%;top:50%;width:clamp(110px,34vw,220px);height:auto;aspect-ratio:1;transform:translateY(-50%) rotate(-6deg);z-index:2}
+.band:nth-child(even) .ri{transform:translateY(-50%) rotate(7deg)}
+.door .ri{position:absolute;right:10px;top:10px;width:104px;height:104px;z-index:1}
+.also .ri{position:absolute;inset:6px 6px auto auto;width:62%;height:62%;z-index:1}
+.hot .ri{width:44px;height:44px;flex:none}
+.foot{padding:28px 0 40px;text-align:center;color:var(--mute)!important}
+
+dialog{border:0;border-radius:3px;padding:0;width:min(520px,calc(100% - 24px));max-height:calc(100% - 24px);background:var(--panel);color:var(--ink);overflow:auto}
+dialog::backdrop{background:rgba(10,4,8,.72)}
+.dlg{padding:22px 20px;display:flex;flex-direction:column;gap:14px}
+.dlg h3{font-size:28px;line-height:1.05;font-weight:600;color:var(--amber);padding-right:48px}
+.dlg p{color:#f0dcd2;font-size:15px}
+.close{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:3px;border:1px solid var(--line);background:transparent;cursor:pointer;font-size:20px}
+form{display:flex;flex-direction:column;gap:10px}
+label{font-size:13px;color:var(--mute);display:flex;flex-direction:column;gap:5px}
+input,textarea{font:inherit;font-size:16px;color:var(--ink);background:#170a12;border:1px solid var(--line);border-radius:3px;padding:11px 12px;width:100%}
+textarea{min-height:96px;resize:vertical}
+.hp{position:absolute;left:-9999px}
+.status{font-size:14px;min-height:20px}.status.ok{color:#ffd08a}.status.err{color:#ff9a8a}
+.or{font-size:13px;color:var(--mute);text-align:center}
+.covers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.covers img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:3px;display:block}
+.btn,.door,.also button,.contact,.hot,.band .act{clip-path:polygon(0 0,calc(100% - var(--c,14px)) 0,100% var(--c,14px),100% 100%,var(--c,14px) 100%,0 calc(100% - var(--c,14px)))}
+.btn,.band .act{--c:8px}
+.door:nth-child(2){clip-path:polygon(var(--c,14px) 0,100% 0,100% calc(100% - var(--c,14px)),calc(100% - var(--c,14px)) 100%,0 100%,0 var(--c,14px))}
+#dlg{padding:0;overflow:hidden;color:#fbf1ea}
+#dlg[open]{display:flex;flex-direction:column}
+#dlg .dlg{position:relative;z-index:3;overflow-y:auto;max-height:calc(100dvh - 24px);padding-top:64px}
+#dlg .dlg h3{color:inherit}
+#dlg #dlg-text{font-size:21px;line-height:1.35;font-weight:500;opacity:1}
+#dlg .dlg p,#dlg label,#dlg .or{color:inherit;opacity:.9}
+#dlg .close{z-index:5;background:rgba(26,15,20,.55);color:#fbf1ea;border-color:rgba(255,255,255,.35)}
+#dlg input,#dlg textarea{background:rgba(14,5,8,.55);border-color:rgba(255,255,255,.25)}
+#dlg #dlg-wa{background:#fbf1ea;color:#1a0f14}
+#dlg form .btn{background:#F65058;color:#1a0f14}
+#det{max-width:560px;padding:0;overflow:hidden;background:#2a1820}
+#det[open]{display:flex;flex-direction:column}
+#det .dlg{overflow-y:auto;max-height:calc(100dvh - 24px);padding-top:64px}
+#det .close{z-index:5;background:rgba(26,15,20,.55);color:#fbf1ea;border-color:rgba(255,255,255,.35)}
+#det .dlg{position:relative;z-index:3}
+#det .cat{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;opacity:.85}
+#det h3{color:inherit;font-size:36px}
+#det .hero{width:100%;display:block}
+#det iframe{border:0;display:block;width:100%}
+#det .links{display:flex;flex-wrap:wrap;gap:8px}
+#det .links a{flex:1 1 auto;background:#fbf1ea;color:#1a0f14}
+#det .covers{grid-template-columns:repeat(4,minmax(0,1fr))}
+#det .covers img{border-radius:0}
+#det .partners{display:flex;gap:28px;align-items:center;justify-content:center;padding:8px 0}
+#det .partners img{height:64px;width:auto;display:block}
+#det .links.small a{font-size:13px;min-height:40px}
+@media (min-width:900px){
+.top,.wrap{max-width:1120px}
+.hot{max-width:1120px;grid-template-columns:1.1fr 1fr}
+.hot img{aspect-ratio:auto;height:440px;max-height:none}
+.hot strong{font-size:64px}
+.band{height:360px}
+.band .lbl{left:max(24px,calc(50% - 540px))}
+.band .ri{right:max(24px,calc(50% - 540px));width:200px}
+.band .ti{font-size:72px}
+.doors{grid-template-columns:1fr 1fr}
+.door{min-height:220px}
+.door .t{font-size:34px}
+.also{grid-template-columns:repeat(3,minmax(0,1fr))}
+.also button{aspect-ratio:2/1}
+}
+@media (prefers-reduced-motion:reduce){.band .bg,.band .bgtxt{transform:none!important}}
+.covers{display:grid!important;grid-template-columns:1fr 1fr;gap:.6rem}.covers img{width:100%;height:auto;display:block}.covers figure{margin:0}.covers figcaption{font-size:.78rem;opacity:.8;margin-top:.3rem}.dlg iframe.alb{margin:.3rem 0}.links.grid2,.links.grid3{display:grid!important;gap:.4rem}.links.grid2{grid-template-columns:1fr 1fr}.links.grid3{grid-template-columns:repeat(3,1fr)}.links.grid2 .btn,.links.grid3 .btn{text-align:center;padding-left:.3rem;padding-right:.3rem;font-size:.8rem}
+.btn.rai{background:#0b2a6b!important;color:#fff!important;display:inline-flex;align-items:center;gap:.5rem;justify-content:center}.btn.rai img{height:1.3em;width:auto}
+.big{position:absolute;pointer-events:none;width:auto;max-width:none;z-index:1;transform:translate(var(--x,0px),var(--y,0px)) rotate(var(--r,0deg)) scale(var(--s,1));transform-origin:center}
+.band{overflow:hidden!important}.band .big{right:3%;bottom:-6%;top:auto!important;height:66%!important;width:auto!important;max-width:none!important;filter:drop-shadow(3px 3px 0 #F65058)}
+.band .lbl{z-index:3}
+.door{overflow:hidden}.door .big{right:-5%;bottom:-8%;height:96%}
+.door .t{position:relative;z-index:2;max-width:62%;font-size:1.35rem!important}
+.also button{position:relative;overflow:hidden;display:flex!important;flex-direction:column;justify-content:flex-end;align-items:flex-start!important;text-align:left!important;background:#d6c2ad!important;color:#1a0f14!important;padding-left:10px!important;padding-right:6px!important;min-height:118px}
+.also .big{opacity:.92}
+.also button:nth-child(1) .big{right:-30%;top:-14%;height:100%}
+.also button:nth-child(2) .big{right:auto!important;left:-62%!important;top:-8%;width:165%!important;height:auto!important;max-width:none!important}
+.also button:nth-child(3) .big{right:-20%;top:-16%;height:86%}
+.also b{position:relative;z-index:2;white-space:nowrap;font-size:.72rem;letter-spacing:-.015em}
+.rai-mini{height:14px;width:auto;margin:.15rem 0 .4rem;opacity:.95;align-self:flex-start}
+.links .btn.rai{grid-column:1/-1}
+.links.grid3 .btn{font-size:.78rem}
+.door .go{position:relative;z-index:2;display:inline-block;margin-top:10px;font-size:13px;font-weight:600;padding:8px 16px;background:#1a0f14;color:#fbf1ea;clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px))}
+.door{display:flex!important;flex-direction:column;justify-content:flex-end;align-items:flex-start}
 </style>
 </head>
-<body><main><h1>Valentino Orciuolo</h1><p>Il sito è in costruzione.</p><a href="https://www.instagram.com/vigoplays/">@vigoplays</a></main></body>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<pattern id="pdA" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(20)"><circle cx="3" cy="3" r="2" fill="#fff"/></pattern>
+<pattern id="pdB" width="4.5" height="4.5" patternUnits="userSpaceOnUse" patternTransform="rotate(-15)"><circle cx="2.25" cy="2.25" r="1.3" fill="#fff"/></pattern>
+<mask id="mdA" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100"><rect width="100" height="100" fill="url(#pdA)"/></mask>
+<mask id="mdB" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100"><rect width="100" height="100" fill="url(#pdB)"/></mask>
+<symbol id="i-mic" viewBox="0 0 100 100"><g style="fill:var(--i1);stroke:var(--i1);mix-blend-mode:var(--bm,multiply)"><rect x="36" y="10" width="28" height="50" rx="14"/><rect x="47" y="70" width="6" height="16"/><rect x="30" y="86" width="40" height="6"/></g><g style="fill:var(--i2);stroke:var(--i2);mix-blend-mode:var(--bm,multiply)" transform="translate(5,-4)"><path d="M24 46a26 26 0 0 0 52 0" fill="none" stroke-width="7"/><rect x="36" y="10" width="28" height="50" rx="14" mask="url(#mdA)"/></g></symbol>
+<symbol id="i-reel" viewBox="0 0 100 100"><g style="fill:var(--i1);stroke:var(--i1);mix-blend-mode:var(--bm,multiply)"><circle cx="50" cy="50" r="38" mask="url(#mdA)"/><circle cx="50" cy="50" r="6"/></g><g style="fill:var(--i2);stroke:var(--i2);mix-blend-mode:var(--bm,multiply)" transform="translate(5,-4)"><circle cx="50" cy="30" r="9"/><circle cx="50" cy="70" r="9"/><circle cx="30" cy="50" r="9"/><circle cx="70" cy="50" r="9"/><path d="M50 88h40" stroke-width="6"/></g></symbol>
+<symbol id="i-vinyl" viewBox="0 0 100 100"><g style="fill:var(--i1);stroke:var(--i1);mix-blend-mode:var(--bm,multiply)"><circle cx="48" cy="52" r="38" mask="url(#mdA)"/><circle cx="48" cy="52" r="9"/></g><g style="fill:var(--i2);stroke:var(--i2);mix-blend-mode:var(--bm,multiply)" transform="translate(5,-4)"><circle cx="48" cy="52" r="38" fill="none" stroke-width="5"/><circle cx="48" cy="52" r="22" fill="none" stroke-width="2"/><path d="M74 16l14-8v28" fill="none" stroke-width="5"/></g></symbol>
+<symbol id="i-head" viewBox="0 0 100 100"><g style="fill:var(--i1);stroke:var(--i1);mix-blend-mode:var(--bm,multiply)"><path d="M20 58a30 30 0 0 1 60 0" fill="none" stroke-width="9"/><rect x="12" y="54" width="18" height="30"/></g><g style="fill:var(--i2);stroke:var(--i2);mix-blend-mode:var(--bm,multiply)" transform="translate(5,-4)"><rect x="70" y="54" width="18" height="30" mask="url(#mdB)"/><rect x="12" y="54" width="18" height="30" mask="url(#mdB)"/><path d="M20 58a30 30 0 0 1 60 0" fill="none" stroke-width="4"/></g></symbol>
+<symbol id="i-wave" viewBox="0 0 100 100"><g style="fill:var(--i1);stroke:var(--i1);mix-blend-mode:var(--bm,multiply)"><path d="M4 50h12l6-28 10 56 10-42 8 30 8-16h38" fill="none" stroke-width="7"/></g><g style="fill:var(--i2);stroke:var(--i2);mix-blend-mode:var(--bm,multiply)" transform="translate(5,-4)"><rect x="56" y="8" width="32" height="84" mask="url(#mdB)"/><path d="M4 50h12l6-28 10 56 10-42 8 30 8-16h38" fill="none" stroke-width="2.5"/></g></symbol>
+<symbol id="i-up" viewBox="0 0 100 100"><g style="fill:var(--i1);stroke:var(--i1);mix-blend-mode:var(--bm,multiply)"><rect x="14" y="70" width="72" height="14"/><path d="M50 12l-24 26h14v24h20V38h14z" mask="url(#mdA)"/></g><g style="fill:var(--i2);stroke:var(--i2);mix-blend-mode:var(--bm,multiply)" transform="translate(5,-4)"><path d="M50 12l-24 26h14v24h20V38h14z" fill="none" stroke-width="4"/><rect x="14" y="70" width="72" height="14" mask="url(#mdB)"/></g></symbol>
+<symbol id="i-fader" viewBox="0 0 100 100"><g style="fill:var(--i1);stroke:var(--i1);mix-blend-mode:var(--bm,multiply)"><rect x="18" y="10" width="8" height="80"/><rect x="46" y="10" width="8" height="80"/><rect x="74" y="10" width="8" height="80"/></g><g style="fill:var(--i2);stroke:var(--i2);mix-blend-mode:var(--bm,multiply)" transform="translate(5,-4)"><rect x="10" y="52" width="24" height="14"/><rect x="38" y="22" width="24" height="14" mask="url(#mdB)"/><rect x="66" y="66" width="24" height="14"/></g></symbol>
+<symbol id="i-note" viewBox="0 0 100 100"><g style="fill:var(--i1);stroke:var(--i1);mix-blend-mode:var(--bm,multiply)"><circle cx="30" cy="74" r="14"/><circle cx="72" cy="64" r="14" mask="url(#mdA)"/></g><g style="fill:var(--i2);stroke:var(--i2);mix-blend-mode:var(--bm,multiply)" transform="translate(5,-4)"><path d="M42 74V18l42-10v56" fill="none" stroke-width="7"/><path d="M42 30l42-10" stroke-width="10"/></g></symbol>
+<symbol id="i-cut" viewBox="0 0 100 100"><g style="fill:var(--i1);stroke:var(--i1);mix-blend-mode:var(--bm,multiply)"><circle cx="28" cy="72" r="14" fill="none" stroke-width="7"/><circle cx="72" cy="72" r="14" mask="url(#mdA)"/></g><g style="fill:var(--i2);stroke:var(--i2);mix-blend-mode:var(--bm,multiply)" transform="translate(5,-4)"><path d="M36 60L78 10M64 60L22 10" stroke-width="7"/></g></symbol>
+</defs></svg>
+<main>
+  <div class="top"><b>Valentino Orciuolo</b><span>Produttore audio e musicale</span></div>
+
+  <a class="hot" href="https://open.spotify.com/episode/1YkyLaBHv0njDLXZeQpuH1">
+    <img src="images/hot-moonari.jpg" alt="Moonari, foto di Gabriele Villari" width="1200" height="900">
+    <span class="bar"><span><span class="tag">Nuova puntata</span><strong>4 Tracce</strong><span class="partners">Con Sound Design Italia e ¡Oye!</span></span><span style="display:flex;align-items:center;gap:10px"><span class="btn">Ascolta</span></span></span>
+  </a>
+  <!-- Strillone: puntate 1-3 -> link Spotify della puntata; puntata 4 -> link Spreaker della puntata. -->
+
+  <div class="bands">
+      <button type="button" class="band grain" data-detail="tracce" style="background:#1a0f14;color:#fbf1ea;"><picture><source media="(max-width:759px)" srcset="images/band-4tracce-m.jpg"><img class="bg fix" src="images/band-4tracce.jpg" alt="4 Tracce"></picture><span class="shade"></span><span class="lbl"><span class="cat">Podcast</span><span class="ti">4 Tracce</span><span class="act">Apri</span></span></button>
+      <button type="button" class="band grain" data-detail="latana" style="background:#1a0f14;color:#fbf1ea;"><picture><source media="(max-width:759px)" srcset="images/band-latana-m.jpg"><img class="bg fix" src="images/band-latana.jpg" alt="" style="object-position:50% 20%"></picture><span class="shade"></span><span class="lbl"><span class="cat">Colonna sonora</span><span class="ti">La Tana</span><img class="rai-mini" src="images/raiplay_white.png" alt="Su RaiPlay"><span class="act">Apri</span></span></button>
+      <button type="button" class="band grain" data-detail="vigo" style="background:#1a0f14;color:#fbf1ea;"><img class="bg" src="images/band-vigo.jpg" alt="" loading="lazy" style="object-position:50% 60%"><span class="shade"></span><span class="lbl"><span class="cat">Musica</span><span class="ti">ViGO</span><span class="act">Apri</span></span></button>
+      <button type="button" class="band grain" data-detail="comunquebene" style="background:#1a0f14;color:#fbf1ea;"><img class="bg" src="images/short-comunquebene.jpg" alt="" loading="lazy" style="object-position:50% 30%"><span class="shade"></span><span class="lbl"><span class="cat">Colonna sonora</span><span class="ti">Comunque Bene</span><span class="act">Apri</span></span></button>
+      <button type="button" class="band grain" data-detail="rovo" style="background:#1a0f14;color:#fbf1ea;"><img class="bg" src="images/rovo1.jpg" alt="" loading="lazy" style="object-position:50% 50%"><span class="shade"></span><span class="lbl"><span class="cat">Produzione</span><span class="ti">rovo</span><span class="act">Apri</span></span></button>
+      <button type="button" class="band grain" data-detail="littlehole" style="background:#1a0f14;color:#fbf1ea;"><img class="bg" src="images/short-littlehole.jpg" alt="" loading="lazy" style="object-position:50% 55%"><span class="shade"></span><span class="lbl"><span class="cat">Colonna sonora</span><span class="ti">Little Hole</span><span class="act">Apri</span></span></button>
+      <button type="button" class="band grain" data-detail="slowdrift" style="background:#1a0f14;color:#fbf1ea;"><img class="bg" src="images/band-slow.jpg" alt="" loading="lazy" style="object-position:50% 45%"><span class="shade"></span><span class="lbl"><span class="cat">Musica</span><span class="ti">Sløwdrift</span><span class="act">Apri</span></span></button>
+      <button type="button" class="band grain" data-detail="tartuca" style="background:#1a0f14;color:#fbf1ea;"><img class="bg" src="images/short-tartuca.jpg" alt="" loading="lazy" style="object-position:50% 75%"><span class="shade"></span><span class="lbl"><span class="cat">Colonna sonora</span><span class="ti">Tartuca</span><span class="act">Apri</span></span></button>
+      <button type="button" class="band grain" data-detail="vnll" style="background:#1a0f14;color:#fbf1ea;"><img class="bg" src="images/band-vnll.jpg" alt="" loading="lazy" style="object-position:50% 50%"><span class="shade"></span><span class="lbl"><span class="cat">Band</span><span class="ti">VNLL</span><span class="act">Apri</span></span></button>
+      <button type="button" class="band grain" data-detail="matrimonio" style="background:#1a0f14;color:#fbf1ea;"><img class="bg" src="images/short-matrimonio.jpg" alt="" loading="lazy" style="object-position:50% 50%"><span class="shade"></span><span class="lbl"><span class="cat">Colonna sonora</span><span class="ti">Matrimonio</span><span class="act">Apri</span></span></button>
+      <button type="button" class="band grain" data-detail="veggie" style="background:#1a0f14;color:#fbf1ea;"><img class="bg" src="images/band-veggie.jpg" alt="" loading="lazy" style="object-position:50% 50%"><span class="shade"></span><span class="lbl"><span class="cat">Musica</span><span class="ti">Veggie Burger</span><span class="act">Apri</span></span></button>
+      <button type="button" class="band grain" data-detail="vo" style="background:#1a0f14;color:#fbf1ea;"><img class="bg" src="images/band-vo.jpg" alt="" loading="lazy" style="object-position:50% 40%"><span class="shade"></span><span class="lbl"><span class="cat">Colonne sonore</span><span class="ti">Valentino Orciuolo</span><span class="act">Apri</span></span></button>
+  </div>
+
+  <div class="wrap">
+    <h2 id="lavora">Lavoriamo insieme</h2>
+    <div class="doors">
+      <button class="door d1" type="button" data-topic="Musica"><span class="t">Hai della musica?</span><span class="go">Parliamone</span></button>
+      <button class="door d3" type="button" data-topic="Storie"><span class="t">Hai una storia da raccontare?</span><span class="go">Raccontamela</span></button>
+    </div>
+
+    <section class="contact" id="contatti" aria-labelledby="h-contatti">
+      <b id="h-contatti">Vediamoci in studio.</b>
+      <div class="cta">
+        <a class="btn wa" href="https://wa.me/393483400806?text=Ciao%20Valentino%2C%20ti%20scrivo%20dal%20tuo%20sito.">WhatsApp</a>
+        <button class="btn msg" type="button" data-topic="Scrivimi">Messaggio</button>
+      </div>
+      <span class="note">Centocelle, Roma · <a href="mailto:valentino.orciuolo@gmail.com">valentino.orciuolo@gmail.com</a></span>
+    </section>
+
+    <h2 id="anche">Anche</h2>
+    <div class="also">
+      <button type="button" data-topic="Lezioni"><img class="big" src="images/ill/k-computer-u28.png" alt="" aria-hidden="true" style="--x:-51px;--y:6px;--s:1.212;--r:6deg"><b>Lezioni di Ableton</b></button>
+      <button type="button" data-topic="Sistema"><img class="big" src="images/ill/k-chiave-h-u11.png" alt="" aria-hidden="true" style="--x:-120px;--y:22px;--s:1.851;--r:-20deg"><b>Editing audio</b></button>
+      <button type="button" data-topic="Distribuzione"><img class="big" src="images/ill/k-megafono-u33.png" alt="" aria-hidden="true" style="--x:-32px;--y:2px;--s:1.052;--r:-22deg"><b>Pubblica con me</b></button>
+    </div>
+    <p class="foot note"><a href="https://www.instagram.com/vigoplays/">@vigoplays</a> · <a href="#" data-privacy>Privacy</a></p>
+  </div>
+</main>
+
+<dialog id="dlg" class="grain" aria-labelledby="dlg-title">
+  <button class="close" type="button" id="dlg-close" aria-label="Chiudi">×</button>
+  <div class="dlg">
+    <h3 id="dlg-title"></h3>
+    <p id="dlg-text"></p>
+    <a class="btn light" id="dlg-wa" href="#">Scrivimi su WhatsApp</a>
+    <div class="or">oppure lascia un messaggio</div>
+    <form id="form" novalidate>
+      <input type="hidden" name="argomento" id="f-topic">
+      <label for="f-name">Come ti chiami<input id="f-name" name="nome" autocomplete="name" required></label>
+      <label for="f-contact">Email o numero, per risponderti<input id="f-contact" name="contatto" autocomplete="email" required></label>
+      <label for="f-msg">Due righe su cosa ti serve<textarea id="f-msg" name="messaggio" required></textarea></label>
+      <input class="hp" type="text" name="sito" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn" type="submit" id="f-send">Invia il messaggio</button>
+      <div class="status" id="f-status" role="status" aria-live="polite"></div>
+      <div class="note">Uso i tuoi dati solo per risponderti, non li condivido con nessuno. <a class="l" href="#" data-privacy>Informativa</a></div>
+    </form>
+  </div>
+</dialog>
+
+<dialog id="pv" aria-labelledby="pv-t">
+  <button class="close" type="button" id="pv-close" aria-label="Chiudi">×</button>
+  <div class="dlg">
+    <h3 id="pv-t">Privacy</h3>
+    <p><b>Chi tratta i dati:</b> Valentino Orciuolo, valentino.orciuolo@gmail.com.</p>
+    <p><b>Modulo di contatto:</b> nome, email o numero e messaggio arrivano alla mia casella di posta (tramite il servizio Web3Forms) e li uso solo per risponderti. Li conservo il tempo necessario a gestire la richiesta e non li cedo a nessuno.</p>
+    <p><b>Statistiche:</b> uso Umami, che misura le visite in forma anonima, senza cookie e senza identificarti. Vedo da dove arrivi e quali link clicchi; i dati restano nell'Unione Europea.</p>
+    <p><b>I tuoi diritti:</b> puoi chiedermi in ogni momento di vedere, correggere o cancellare i tuoi dati scrivendomi all'indirizzo sopra.</p>
+  </div>
+</dialog>
+
+<dialog id="det" class="grain" aria-labelledby="det-t"><button class="close" type="button" id="det-close" aria-label="Chiudi">×</button><div class="dlg" id="det-body"></div></dialog>
+
+<script>
+// Impostazioni del modulo (Web3Forms, la chiave è pubblica per costruzione). Se ENDPOINT è vuoto il modulo ripiega sull'email.
+const FORM = { ENDPOINT: "https://api.web3forms.com/submit", ACCESS_KEY: "4b5ba104-3cb7-4797-9485-c301aa38ccf8", EMAIL: "valentino.orciuolo@gmail.com" };
+// Statistiche (Umami, senza cookie). Inserire qui l'ID del sito per attivarle.
+const pv=document.getElementById('pv');
+document.querySelectorAll('[data-privacy]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();pv.showModal();}));
+document.getElementById('pv-close').addEventListener('click',()=>pv.close());
+pv.addEventListener('click',e=>{if(e.target===pv)pv.close();});
+const SP=id=>'https://open.spotify.com/embed/artist/'+id+'?utm_source=generator&theme=0';
+const DET={"tracce": {"cat": "Podcast", "t": "4 Tracce", "bg": "linear-gradient(160deg,#0c5a5a,#0a1a3a)", "fg": "#fbf1ea", "sub": "Ideato, registrato e prodotto da Valentino Orciuolo. Una co-produzione con Sound Design Italia e ¡Oye!", "covers": [{"src": "images/ep-moonari.jpg", "href": "https://open.spotify.com/episode/1YkyLaBHv0njDLXZeQpuH1"}, {"src": "images/ep-alice.jpg", "href": "https://open.spotify.com/episode/2vbtm68WCrDBYVP5OQReHr"}, {"src": "images/ep-lamartire.jpg", "href": "https://open.spotify.com/episode/5QltxRgjpmqY64LQMXwAcu"}, {"src": "images/ep-mikema.jpg", "href": "https://www.spreaker.com/episode/mikema-teatro-forte--76537800"}], "embed": "https://open.spotify.com/embed/show/5mZDV4wZlNv45oxV37yUU8?utm_source=generator&theme=0", "links": [["Spreaker", "https://www.spreaker.com/show/6845472"], ["Spotify", "https://open.spotify.com/show/5mZDV4wZlNv45oxV37yUU8"], ["Apple Podcasts", "https://podcasts.apple.com/it/podcast/4-tracce/id1888140112"]]}, "latana": {"cat": "Colonna sonora", "t": "La Tana", "bg": "linear-gradient(160deg,#2a1828,#120a10)", "fg": "#fbf1ea", "sub": "Film di Beatrice Baldacci · Biennale College Cinema, Venezia 2021 · Musiche originali", "img": "images/latana-ost.jpg", "sp": "1GWLz1IcyFPKQ8ZSgAXTHb", "links": [["Guarda il film su RaiPlay", "https://www.raiplay.it/programmi/latanafilm"], ["IMDb", "https://www.imdb.com/title/tt14915618/"], ["Letterboxd", "https://letterboxd.com/film/the-den-2021/"], ["Segui su Spotify", "https://open.spotify.com/artist/1GWLz1IcyFPKQ8ZSgAXTHb"]]}, "vigo": {"cat": "Musica", "t": "ViGO", "bg": "linear-gradient(160deg,#5a1a2a,#1e080c)", "fg": "#fbf1ea", "sub": "What I learned from Pisces · illustrazione di Marino Spitoni", "img": "images/vigo-pisces.jpg", "sp": "4w5mDHLZIk9vnHU00uImXp", "links": [["Segui su Spotify", "https://open.spotify.com/artist/4w5mDHLZIk9vnHU00uImXp"], ["Instagram", "https://www.instagram.com/vigoplays/"]]}, "rovo": {"cat": "Produzione", "t": "rovo", "bg": "linear-gradient(160deg,#4a1428,#1a080e)", "fg": "#fbf1ea", "sub": "Nel rovo più fitto il frutto più succoso", "sp": "6vR481Iz8hlWUp6VfM1tT7", "links": [["Segui su Spotify", "https://open.spotify.com/artist/6vR481Iz8hlWUp6VfM1tT7"], ["Segui su Instagram", "https://www.instagram.com/sfasci0/"]], "covers": [{"src": "images/rovo-a1.jpg", "cap": "19'25\""}, {"src": "images/rovo-a2.jpg", "cap": "Nel rovo più fitto il frutto più succoso"}]}, "slowdrift": {"cat": "Musica", "t": "Sløwdrift", "bg": "linear-gradient(160deg,#14283a,#080e14)", "fg": "#fbf1ea", "covers": [{"src": "images/slow-a.jpg", "cap": "What Happens Next"}, {"src": "images/slow-f.jpg", "cap": "Insomnia"}], "sp": "6maeKqZLfzYUZweK2YZoJM", "links": [["Segui su Spotify", "https://open.spotify.com/artist/6maeKqZLfzYUZweK2YZoJM"]]}, "vnll": {"cat": "Band", "t": "VNLL", "bg": "linear-gradient(160deg,#2a2422,#100c0a)", "fg": "#fbf1ea", "sp": "3DYbQY2FHrrSNPN85pP587", "links": [["Segui su Spotify", "https://open.spotify.com/artist/3DYbQY2FHrrSNPN85pP587"]]}, "veggie": {"cat": "Musica", "t": "Veggie Burger", "bg": "linear-gradient(160deg,#3a3a10,#141408)", "fg": "#fbf1ea", "sub": "Illustrazioni di Marino Spitoni", "covers": ["images/veggie-v1.jpg", "images/veggie-v2.jpg", "images/veggie-v3.jpg"], "sp": "2ZvJDPjaGBHtlJgnqRlz1G", "links": [["Segui su Spotify", "https://open.spotify.com/artist/2ZvJDPjaGBHtlJgnqRlz1G"]]}, "vo": {"cat": "Colonne sonore", "t": "Valentino Orciuolo", "bg": "linear-gradient(160deg,#3d1424,#14080c)", "fg": "#fbf1ea", "links": [["Segui su Spotify", "https://open.spotify.com/artist/1GWLz1IcyFPKQ8ZSgAXTHb"]], "albums": ["5fSkPm4i0DgCOwwpdebjwC", "52JKWdWjUbnQVgayy5Lw5w", "4f24hHETSlHXTgJ4PNbdIq", "40CgNAlChSDhDVmMvf2gjP", "1IVOX7bZTT0qxfQGIygrEj", "7GMad5C9RYXENk73XbDmXu", "1XTHyF8l3LqscC6CUvGLbq", "2DtGtq2dyGK8xZjxYD6UD1"]}, "comunquebene": {"cat": "Colonna sonora", "t": "Comunque Bene", "bg": "linear-gradient(160deg,#14283a,#0a0e18)", "fg": "#fbf1ea", "sub": "Di Beatrice Baldacci · 2024 · Musiche originali di Valentino Orciuolo", "img": "images/short-comunquebene.jpg", "links": [["IMDb", "https://www.imdb.com/title/tt35338588/"], ["Letterboxd", "https://letterboxd.com/film/comunque-bene/"], ["Segui su Spotify", "https://open.spotify.com/artist/1GWLz1IcyFPKQ8ZSgAXTHb"]], "albums": ["4f24hHETSlHXTgJ4PNbdIq"]}, "littlehole": {"cat": "Colonna sonora", "t": "Little Hole", "bg": "linear-gradient(160deg,#2a2a4a,#10101e)", "fg": "#fbf1ea", "sub": "Di Giulia Tivelli · 2024 · Musiche originali di Valentino Orciuolo · Bambini non amati che vivono in scatole di cartone, e Daniel che prova a uscirne.", "img": "images/short-littlehole.jpg", "links": [["IMDb", "https://www.imdb.com/title/tt35335520/"], ["Letterboxd", "https://letterboxd.com/film/little-hole/"], ["Segui su Spotify", "https://open.spotify.com/artist/1GWLz1IcyFPKQ8ZSgAXTHb"]], "albums": ["52JKWdWjUbnQVgayy5Lw5w"]}, "tartuca": {"cat": "Colonna sonora", "t": "Tartuca", "bg": "linear-gradient(160deg,#24303a,#0c1014)", "fg": "#fbf1ea", "sub": "Di Giulia Tivelli · Musiche originali di Valentino Orciuolo · Alice, quindici anni, e la sua tata Lelo.", "img": "images/short-tartuca.jpg", "links": [["Letterboxd", "https://letterboxd.com/film/tartuca/"], ["Segui su Spotify", "https://open.spotify.com/artist/1GWLz1IcyFPKQ8ZSgAXTHb"]], "albums": ["5fSkPm4i0DgCOwwpdebjwC"]}, "matrimonio": {"cat": "Colonna sonora", "t": "Matrimonio", "bg": "linear-gradient(160deg,#3a3024,#14100c)", "fg": "#fbf1ea", "sub": "Di Gaia Siria Meloni · 2023 · Musiche originali di Valentino Orciuolo · Dai Super8 di famiglia del nonno Luigi Di Santo. «Quanto possono le nostre origini femminili fare di noi le donne che siamo?»", "img": "images/short-matrimonio.jpg", "links": [["IMDb", "https://www.imdb.com/title/tt30219278/"], ["Letterboxd", "https://letterboxd.com/film/matrimonio/"], ["Segui su Spotify", "https://open.spotify.com/artist/1GWLz1IcyFPKQ8ZSgAXTHb"]], "albums": ["40CgNAlChSDhDVmMvf2gjP"]}};
+const det=document.getElementById('det'),detB=document.getElementById('det-body');
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function openDet(k){const d=DET[k];if(!d)return;
+ det.style.background=d.bg;det.style.color=d.fg;
+ let h='<span class="cat">'+esc(d.cat)+'</span><h3 id="det-t">'+esc(d.t)+'</h3>';
+ if(d.sub)h+='<p style="color:inherit;opacity:.85">'+esc(d.sub)+'</p>';
+ if(d.img)h+='<img class="hero" src="'+d.img+'" alt="">';
+ if(d.covers)h+='<div class="covers">'+d.covers.map(n=>{const src=typeof n==='number'?'images/vigo'+n+'.jpg':(n.src||n);const im='<figure><img src="'+src+'" alt="" loading="lazy">'+(n.cap?'<figcaption>'+esc(n.cap)+'</figcaption>':'')+'</figure>';return n.href?'<a href="'+n.href+'" target="_blank" rel="noopener">'+im+'</a>':im;}).join('')+'</div>';
+ if(d.embed)h+='<iframe title="'+esc(d.t)+'" src="'+d.embed+'" height="352" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>';
+ if(d.albums)h+=d.albums.map(id=>'<iframe class="alb" title="Album" src="https://open.spotify.com/embed/album/'+id+'?theme=0" height="152" allow="encrypted-media" loading="lazy"></iframe>').join('');
+ if(d.sp)h+='<iframe title="'+esc(d.t)+' su Spotify" src="'+SP(d.sp)+'" height="352" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>';
+ if(k==='tracce')h+='<div class="partners"><a href="https://sounddesignitalia.com/" target="_blank" rel="noopener"><img src="images/sdi_white.png" alt="Sound Design Italia"></a><a href="https://www.oyehub.it/" target="_blank" rel="noopener"><img src="images/oye_white.png" alt="¡Oye!"></a></div><div class="links grid2"><a class="btn" href="https://www.instagram.com/sounddesignitalia/" target="_blank" rel="noopener">SDI · Instagram</a><a class="btn" href="https://www.instagram.com/_oyehub_/" target="_blank" rel="noopener">¡Oye! · Instagram</a></div>';
+ h+='<div class="links'+(d.links.length>2?' grid3':'')+'">'+d.links.map(l=>'<a class="btn'+(/RaiPlay/.test(l[0])?' rai':'')+'" href="'+l[1]+'" target="_blank" rel="noopener">'+(/RaiPlay/.test(l[0])?'Guarda su <img src="images/raiplay_white.png" alt="RaiPlay">':esc(l[0]))+'</a>').join('')+'</div>';
+ detB.innerHTML=h;det.showModal();}
+document.querySelectorAll('[data-detail]').forEach(b=>b.addEventListener('click',()=>openDet(b.dataset.detail)));
+document.getElementById('det-close').addEventListener('click',()=>det.close());
+det.addEventListener('click',e=>{if(e.target===det)det.close();});
+det.addEventListener('close',()=>{if(!det.open)detB.innerHTML='';});
+const UMAMI_ID = "4b3b395d-b0a5-42c5-b5bf-38885ff62b72";
+if (UMAMI_ID) { const t=document.createElement('script'); t.defer=true; t.src='https://cloud.umami.is/script.js'; t.dataset.websiteId=UMAMI_ID; document.head.appendChild(t); }
+document.addEventListener('click', e => {
+  const el = e.target.closest('a,button'); if (!el || !window.umami) return;
+  const href = el.getAttribute('href') || '';
+  const label = el.dataset.topic || (el.dataset.detail||'') || href || el.id || el.textContent.trim().slice(0,40);
+  window.umami.track(/^https?:|^mailto:/.test(href) ? 'link' : 'bottone', { etichetta: label });
+});
+const WA = "393483400806";
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const els=[...document.querySelectorAll('.band .bg:not(.fix),.band .bgtxt')];
+  let tick=false;
+  const run=()=>{const h=innerHeight;els.forEach(el=>{const r=el.parentElement.getBoundingClientRect();if(r.bottom<0||r.top>h)return;const k=(r.top+r.height/2-h/2)/h;el.style.transform='translate3d('+(el.classList.contains('bgtxt')?k*-60:0)+'px,'+(k*-50)+'px,0)';});tick=false;};
+  addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(run);}},{passive:true});run();
+}
+const TOPICS = {
+  "Scrivimi": { t:"Scrivimi", p:"Chi sei, cosa hai in mente. Il resto lo vediamo insieme.", wa:"Ciao Valentino, ti scrivo dal tuo sito." },
+  "Incontro": { t:"Vieni a trovarmi in studio", p:"Il primo passo è un'ora insieme a Centocelle. Mi fai sentire i tuoi brani o mi racconti la tua idea, io ti faccio sentire come lavoro. Poi decidiamo insieme se e come andare avanti.", wa:"Ciao Valentino, vorrei passare in studio a raccontarti un'idea." },
+  "Musica": { t:"Hai della musica", p:"Fammele sentire. Troviamo insieme il suono giusto e le portiamo fuori.", wa:"Ciao Valentino, ho delle canzoni e vorrei fartele sentire." },
+  "Storie": { t:"Hai una storia da raccontare", p:"Un podcast, un documentario audio, un audiolibro. Per te, la tua associazione o la tua azienda. Raccontamela.", wa:"Ciao Valentino, ho una storia da raccontare." },
+  "Lezioni": { t:"Lezioni di Ableton", p:"Ableton Live e produzione, anche da zero. In studio a Centocelle o online.", wa:"Ciao Valentino, vorrei fare lezioni di Ableton." },
+  "Studio": { t:"Produci il tuo brano", p:"Do il meglio sui progetti agili: suono fatto in casa, curato da professionista. In studio registro voce, chitarre, bassi e strumenti elettrici e acustici. Sui progetti più ampi faccio il produttore artistico: scrittura, arrangiamento, organizzazione delle sessioni, e scelgo gli studi e i fonici giusti per registrazione, mix e mastering.", wa:"Ciao Valentino, ho un brano o un progetto da produrre." },
+  "Podcast": { t:"Racconta con un podcast", p:"È il lavoro che conosco meglio. Ti aiuto a pensarlo e a scriverlo, registro in studio o in trasferta, monto, curo il suono e lo pubblico. Podcast, audiodocumentari, audioracconti, interviste. Posso rendere professionale un progetto nato in casa, o realizzarne uno che in casa non si potrebbe fare. È lo stesso lavoro che faccio per 4 Tracce.", wa:"Ciao Valentino, ho un progetto di podcast e vorrei parlarne." },
+  "Sistema": { t:"Pulizia ed editing", p:"Mi mandi i file, te li restituisco puliti, montati, pronti.", wa:"Ciao Valentino, ho dei file audio da sistemare." },
+  "Distribuzione": { t:"Pubblica la tua musica", p:"I tuoi brani su Spotify e su tutte le piattaforme. Il tuo podcast su Spreaker.", wa:"Ciao Valentino, vorrei pubblicare la mia musica." },
+};
+TOPICS["ViGO"] = { t:"ViGO", p:"ViGO è il mio progetto musicale: sadcore, bedroom pop e dream pop. Qui trovi le uscite, una copertina per ogni progetto.", wa:"Ciao Valentino, ho sentito la tua musica come ViGO." };
+const dlg = document.getElementById('dlg');
+const $ = id => document.getElementById(id);
+const TBG={Incontro:'linear-gradient(160deg,#3d1424,#14080c)',Scrivimi:'linear-gradient(160deg,#4a1a30,#1a0c12)',Musica:'linear-gradient(160deg,#4a2a18,#1e1008)',Storie:'linear-gradient(160deg,#5a1420,#1e0808)',Lezioni:'linear-gradient(160deg,#3a2418,#140c08)',Sistema:'linear-gradient(160deg,#4a1428,#1a080e)',Distribuzione:'linear-gradient(160deg,#3d1424,#120a10)'};
+function openTopic(key){
+  const d = TOPICS[key];
+  dlg.style.background = TBG[key] || TBG.Scrivimi;
+  $('dlg-title').textContent = d.t;
+  $('dlg-text').textContent = d.p;
+  { const o=document.getElementById('dlg-logo'); if(o) o.remove(); if(key==='Lezioni'){ const im=document.createElement('div'); im.id='dlg-logo'; im.setAttribute('aria-label','Ableton Live'); im.innerHTML='<svg viewBox="0 0 52 24" width="52" height="24" aria-hidden="true" fill="currentColor"><rect x="0" y="0" width="3.6" height="24"/><rect x="6.6" y="0" width="3.6" height="24"/><rect x="13.2" y="0" width="3.6" height="24"/><rect x="19.8" y="0" width="3.6" height="24"/><rect x="27" y="0" width="25" height="3.6"/><rect x="27" y="6.8" width="25" height="3.6"/><rect x="27" y="13.6" width="25" height="3.6"/><rect x="27" y="20.4" width="25" height="3.6"/></svg><span>Ableton Live</span>'; im.style.cssText='display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:1.05rem;margin:.3rem 0 1rem'; $('dlg-text').after(im);} }
+  $('f-topic').value = key;
+  $('dlg-wa').href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(d.wa);
+  $('f-status').textContent = ''; $('f-status').className = 'status';
+  dlg.showModal();
+}
+
+document.querySelectorAll('[data-topic]').forEach(b => b.addEventListener('click', () => openTopic(b.dataset.topic)));
+$('dlg-close').addEventListener('click', () => dlg.close());
+dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+
+$('form').addEventListener('submit', async e => {
+  e.preventDefault();
+  const st = $('f-status');
+  const data = Object.fromEntries(new FormData(e.target).entries());
+  if (data.sito) return; // trappola anti-spam
+  if (!data.nome || !data.contatto || !data.messaggio) { st.className = 'status err'; st.textContent = 'Compila nome, contatto e messaggio.'; return; }
+  const subject = 'Dal sito: ' + data.argomento;
+  const body = data.messaggio + '\n\nNome: ' + data.nome + '\nContatto: ' + data.contatto;
+  if (!FORM.ENDPOINT) {
+    st.className = 'status err';
+    st.innerHTML = 'Il modulo non è ancora attivo. <a href="mailto:' + FORM.EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body) + '" style="text-decoration:underline">Scrivimi via email</a> o usa WhatsApp.';
+    return;
+  }
+  $('f-send').disabled = true; st.className = 'status'; st.textContent = 'Invio in corso…';
+  try {
+    const res = await fetch(FORM.ENDPOINT, { method:'POST', headers:{'Content-Type':'application/json','Accept':'application/json'},
+      body: JSON.stringify({ access_key: FORM.ACCESS_KEY, subject, name: data.nome, email: data.contatto, message: body }) });
+    if (!res.ok) throw new Error(res.status);
+    st.className = 'status ok'; st.textContent = 'Grazie, ho ricevuto il messaggio. Ti rispondo io appena posso.';
+    e.target.reset();
+  } catch (err) {
+    st.className = 'status err'; st.textContent = 'Non sono riuscito a inviare. Scrivimi su WhatsApp o per email.';
+  } finally { $('f-send').disabled = false; }
+});
+</script>
+
+
+</body>
 </html>
