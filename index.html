@@ -133,7 +133,7 @@ textarea{min-height:96px;resize:vertical}
 #det .cat{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;opacity:.85}
 #det h3{color:inherit;font-size:36px}
 #det .hero{width:100%;display:block}
-#det iframe{border:0;display:block;width:100%}
+#det iframe{border:0;display:block;width:100%;border-radius:12px;color-scheme:normal;background:transparent}
 #det .links{display:flex;flex-wrap:wrap;gap:8px}
 #det .links a{flex:1 1 auto;background:#fbf1ea;color:#1a0f14}
 #det .covers{grid-template-columns:repeat(4,minmax(0,1fr))}
@@ -295,7 +295,7 @@ function openDet(k){const d=DET[k];if(!d)return;
  if(d.img)h+='<img class="hero" src="'+d.img+'" alt="">';
  if(d.covers)h+='<div class="covers">'+d.covers.map(n=>{const src=typeof n==='number'?'images/vigo'+n+'.jpg':(n.src||n);const im='<figure><img src="'+src+'" alt="" loading="lazy">'+(n.cap?'<figcaption>'+esc(n.cap)+'</figcaption>':'')+'</figure>';return n.href?'<a href="'+n.href+'" target="_blank" rel="noopener">'+im+'</a>':im;}).join('')+'</div>';
  if(d.embed)h+='<iframe title="'+esc(d.t)+'" src="'+d.embed+'" height="352" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>';
- if(d.albums)h+=d.albums.map(id=>'<iframe class="alb" title="Album" src="https://open.spotify.com/embed/album/'+id+'?theme=0" height="152" allow="encrypted-media" loading="lazy"></iframe>').join('');
+ if(d.albums)h+=d.albums.map(id=>'<iframe class="alb" title="Album" src="https://open.spotify.com/embed/album/'+id+'?theme=0" height="80" allow="encrypted-media" loading="lazy"></iframe>').join('');
  if(d.sp)h+='<iframe title="'+esc(d.t)+' su Spotify" src="'+SP(d.sp)+'" height="352" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>';
  if(k==='tracce')h+='<div class="partners"><a href="https://sounddesignitalia.com/" target="_blank" rel="noopener"><img src="images/sdi_white.png" alt="Sound Design Italia"></a><a href="https://www.oyehub.it/" target="_blank" rel="noopener"><img src="images/oye_white.png" alt="¡Oye!"></a></div><div class="links grid2"><a class="btn" href="https://www.instagram.com/sounddesignitalia/" target="_blank" rel="noopener">SDI · Instagram</a><a class="btn" href="https://www.instagram.com/_oyehub_/" target="_blank" rel="noopener">¡Oye! · Instagram</a></div>';
  h+='<div class="links'+(d.links.length>2?' grid3':'')+'">'+d.links.map(l=>'<a class="btn'+(/RaiPlay/.test(l[0])?' rai':'')+'" href="'+l[1]+'" target="_blank" rel="noopener">'+(/RaiPlay/.test(l[0])?'Guarda su <img src="images/raiplay_white.png" alt="RaiPlay">':esc(l[0]))+'</a>').join('')+'</div>';
