@@ -99,6 +99,7 @@ h2{font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;
 .band:nth-child(even) .ri{transform:translateY(-50%) rotate(7deg)}
 .door .ri{position:absolute;right:10px;top:10px;width:104px;height:104px;z-index:1}
 .also .ri{position:absolute;inset:6px 6px auto auto;width:62%;height:62%;z-index:1}
+.hotplay{margin:6px 12px 0;border-radius:12px;overflow:hidden;background:#1a0f14;line-height:0}.hotplay iframe{display:block;width:100%;height:152px;border:0}@media (min-width:760px){.hotplay{max-width:720px;margin:6px auto 0}}
 .hot .ri{width:44px;height:44px;flex:none}
 .foot{padding:28px 0 40px;text-align:center;color:var(--mute)!important}
 
@@ -213,6 +214,9 @@ textarea{min-height:96px;resize:vertical}
     <img src="images/hot-alice.jpg" alt="Alice Robber, 4 Tracce episodio 2" width="1200" height="900">
     <span class="bar"><span><span class="tag">Nuova puntata</span><strong>4 Tracce</strong><span class="partners">Con Sound Design Italia e ¡Oye!</span></span><span style="display:flex;align-items:center;gap:10px"><span class="btn">Ascolta</span></span></span>
   </a>
+  <div class="hotplay"><!-- Player puntata: puntate 1-3 embed Spotify; puntata 4 embed Spreaker -->
+    <iframe id="hotplayer" title="Ascolta Alice Robber, 4 Tracce episodio 2" src="https://open.spotify.com/embed/episode/2vbtm68WCrDBYVP5OQReHr?utm_source=generator&theme=0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+  </div>
   <!-- Strillone: puntate 1-3 -> link Spotify della puntata; puntata 4 -> link Spreaker della puntata. -->
 
   <div class="bands">
@@ -403,5 +407,6 @@ $('form').addEventListener('submit', async e => {
 
 
 <script>(function(){const a=document.querySelector('.also');if(!a)return;const f=()=>{a.style.zoom='';const w=a.parentElement.clientWidth,n=407;a.style.zoom=w<n?(w/n).toFixed(3):''};f();addEventListener('resize',f)})();</script>
+<script>window.addEventListener('blur',function(){setTimeout(function(){var f=document.getElementById('hotplayer');if(f&&document.activeElement===f&&window.umami&&!window.__hp){window.__hp=1;window.umami.track('bottone',{etichetta:'player-strillone'});}},0);});</script>
 </body>
 </html>
