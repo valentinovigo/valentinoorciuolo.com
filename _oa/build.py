@@ -75,7 +75,7 @@ for a in A:
     us=''
     if a['uscite']: us='<section class="w"><h2>Uscite</h2>'+tiles([f'<a href="{SPU+u["s"]}"><img src="{cover(u)}" alt="Copertina di {e(u["t"])}" width="700" height="700" loading="lazy"><b>{e(u["t"])}</b><span>{e(u["tipo"])}</span></a>' for u in a['uscite']])+'</section>'
     pl=a.get('player') or ([('artist/'+a['spotify'])] if a['spotify'] else [a['uscite'][0]['s']])
-    us+=f'<section class="w"><h2>Ascolta</h2>'+''.join(f'<iframe title="{e(a["nome"])} su Spotify" src="{SPU}embed/{p}?theme=0" height="352" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>' for p in pl)+'</section>'
+    us=f'<section class="w"><h2>Ascolta</h2>'+''.join(f'<iframe title="{e(a["nome"])} su Spotify" src="{SPU}embed/{p}?theme=0" height="352" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>' for p in pl)+'</section>'+us
     ld={'@context':'https://schema.org','@type':'MusicGroup','name':a['nome'],'url':B+a['slug']+'/','genre':a['genere'],'image':B+foto,'sameAs':[h for t,h in bt if h],
         'album':[{'@type':'MusicAlbum','name':u['t'],'image':B[:-1]+cover(u),'url':SPU+u['s'],'recordLabel':{'@type':'Organization','name':'Opposites Attract','url':B+'oppositesattract/'}} for u in a['uscite']]}
     css='''.h{position:relative;min-height:min(74vh,640px);display:flex;align-items:flex-end;overflow:hidden}
