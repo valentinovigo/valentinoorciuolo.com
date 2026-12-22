@@ -57,7 +57,7 @@
     {
       "slug": "veggieburger", "nome": "Veggie Burger", "tipo": "Lo-fi", "genere": "Lo-fi", "luce": 5,
       "foto": "images/band-veggie.jpg", "pos": "50% 50%", "scheda": "images/veggie-v1.jpg",
-      "spotify": "2ZvJDPjaGBHtlJgnqRlz1G", "instagram": "", "bandcamp": "https://veggieburger.bandcamp.com",
+      "spotify": "2ZvJDPjaGBHtlJgnqRlz1G", "instagram": "https://www.instagram.com/veggieburgerlofi/", "bandcamp": "https://veggieburger.bandcamp.com",
       "seo": "Veggie Burger, lo-fi strumentale da Roma: Nightcall, Enemy, Levitating, Dynamite, positions e altre.",
       "uscite": [
         {"t": "Nightcall", "tipo": "Singolo", "c": "veggie-nightcall", "s": "album/5EsfihA5kFys4RNmoqkotJ"},
