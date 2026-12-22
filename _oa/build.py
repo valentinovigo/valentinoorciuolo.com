@@ -60,7 +60,7 @@ def page(path,title,desc,img,ld,css,body):
 ''')
 # Gerarchia: artista -> opposites attract -> valentinoorciuolo.com (ogni livello rimanda solo a quello sopra)
 def foot(etichetta=False):
-    if etichetta: su='<a class="su vo" href="/"><span><small>L\'etichetta di</small><b>Valentino Orciuolo</b><small>Produttore audio e musicale</small></span><i>Vai al sito</i></a>'
+    if etichetta: su='<a class="su vo" href="/"><span><b>Valentino Orciuolo</b><small>Produttore audio e musicale</small></span><i>Vai al sito</i></a>'
     else: su='<a class="su" href="/oppositesattract/"><img src="/images/oa/luce0.jpg" alt="" width="84" height="84" loading="lazy"><span><b>opposites attract</b><small>Tutti gli artisti dell\'etichetta</small></span></a>'
     return f'''<footer><div class="w">{su}<div class="bs"><a href="{E['bandcamp']}">Bandcamp</a><a href="{E['instagram']}">Instagram</a></div></div></footer>'''
 def cover(u): return '/'+(u.get('img') or f"images/oa/{u['c']}.jpg")
@@ -100,7 +100,7 @@ sez=f"""<!-- OA -->
   <section class="oa" aria-labelledby="h-oa">
     <picture><source media="(max-width:759px)" srcset="images/oa/hero-m.jpg"><img class="oabg" src="images/oa/hero.jpg" alt=""></picture>
     <div class="oain">
-      <div class="oat"><span class="tag">La mia etichetta</span><a id="h-oa" class="oan" href="/oppositesattract/">opposites attract</a><a class="btn light" href="/oppositesattract/">Tutti gli artisti</a></div>
+      <div class="oat"><a id="h-oa" class="oan" href="/oppositesattract/">opposites attract</a><span class="oal">label</span><a class="btn light" href="/oppositesattract/">Tutti gli artisti</a></div>
       <div class="oag">"""+''.join(f'<a href="/{a["slug"]}/"><img src="{a["scheda"]}" alt="" width="300" height="300" loading="lazy"><span>{e(a["nome"])}</span></a>' for a in V)+"""</div>
     </div>
   </section>
