@@ -55,7 +55,7 @@ def page(path,title,desc,img,ld,css,body):
 </html>
 ''')
 def foot(slug=None):
-    return f'''<footer><div class="w bs"><a href="/oppositesattract/">Opposites Attract</a><a href="{E['bandcamp']}">Bandcamp</a><a href="{E['instagram']}">Instagram</a><a href="/">Valentino Orciuolo</a></div></footer>'''
+    return f'''<footer><div class="w bs"><a href="/oppositesattract/">Opposites Attract</a><a href="{E['bandcamp']}">Bandcamp</a><a href="{E['instagram']}">Instagram</a><a href="/">Home, Valentino Orciuolo</a></div></footer>'''
 def cover(u): return '/'+(u.get('img') or f"images/oa/{u['c']}.jpg")
 def tiles(L,cls=''): return f'<div class="g{cls}">'+''.join(L)+'</div>'
 SPU='https://open.spotify.com/'
@@ -75,14 +75,28 @@ for a in A:
 .h>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .h:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,6,5,.35),rgba(11,6,5,0) 26%,rgba(11,6,5,.55) 62%,#0b0605)}
 .h .w{position:relative;z-index:2;width:100%;padding-bottom:10px}.h h1{font-size:clamp(50px,13vw,124px);overflow-wrap:anywhere}.h p{font-size:20px;color:var(--mute);margin:10px 0 22px}'''
-    page(a['slug'],f"{a['nome']} · Opposites Attract",a['seo'],foto,ld,css,f'''<div class="bar"><a href="/oppositesattract/"><img src="/images/oa/luce{a['luce']}.jpg" alt="">opposites attract</a></div>
+    page(a['slug'],f"{a['nome']} · Opposites Attract",a['seo'],foto,ld,css,f'''<nav class="bar"><a href="/">← Home</a><a href="/oppositesattract/"><img src="/images/oa/luce{a['luce']}.jpg" alt="">opposites attract</a></nav>
 <header class="h"><img src="/{foto}" alt="" style="object-position:{a['pos'] or '50% 0'}"><div class="w"><h1>{e(a['nome'])}</h1><p>{e(a['tipo'])}</p><div class="bs">{btn}</div></div></header>
 <main>{us}</main>
 {foot()}''')
 cards=[f'<a href="/{a["slug"]}/"><img src="/{a["scheda"] or "images/oa/luce%d.jpg"%a["luce"]}" alt="" width="700" height="700" loading="lazy"><b>{e(a["nome"])}</b><span>{e(a["tipo"])}</span></a>' for a in A]
 ld={'@context':'https://schema.org','@type':'Organization','additionalType':'https://www.wikidata.org/wiki/Q18127','name':'Opposites Attract','url':B+'oppositesattract/','logo':B+'images/oa/luce0.jpg','description':E['seo'],'founder':{'@type':'Person','name':'Valentino Orciuolo','url':B},'location':'Roma','sameAs':[E['bandcamp'],E['instagram']]}
 page('oppositesattract','Opposites Attract, etichetta musicale di Roma',E['seo'],'images/oa/og.jpg',ld,'''.h{position:relative;overflow:hidden;text-align:center}.h>picture img{width:100%;height:clamp(420px,56vw,640px);object-fit:cover;object-position:50% 0}
-.h .w{position:absolute;left:0;right:0;bottom:0;z-index:2}.h h1{font-size:clamp(44px,10.5vw,112px)}.h p{font-size:20px;color:var(--mute);margin:14px auto 24px;max-width:26em}.h .bs{justify-content:center}''',f'''<header class="h"><picture><source media="(max-width:719px)" srcset="/images/oa/hero-m.jpg"><img src="/images/oa/hero.jpg" alt=""></picture><div class="w"><h1>opposites attract</h1><p>{e(E['descrizione'])}</p><div class="bs"><a class="b p" href="{E['bandcamp']}">Bandcamp</a><a class="b" href="{E['instagram']}">Instagram</a></div></div></header>
+.h .w{position:absolute;left:0;right:0;bottom:0;z-index:2}.h h1{font-size:clamp(44px,10.5vw,112px)}.h p{font-size:20px;color:var(--mute);margin:14px auto 24px;max-width:26em}.h .bs{justify-content:center}''',f'''<nav class="bar"><a href="/">← Home</a></nav>
+<header class="h"><picture><source media="(max-width:719px)" srcset="/images/oa/hero-m.jpg"><img src="/images/oa/hero.jpg" alt=""></picture><div class="w"><h1>opposites attract</h1><p>{e(E['descrizione'])}</p><div class="bs"><a class="b p" href="{E['bandcamp']}">Bandcamp</a><a class="b" href="{E['instagram']}">Instagram</a></div></div></header>
 <main><section class="w"><h2>Artisti</h2>{tiles(cards,' l')}</section></main>
 {foot()}''')
 (R/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{B+p}</loc></url>' for p in ['','oppositesattract/']+[a['slug']+'/' for a in A])+'</urlset>\n')
+
+# sezione in evidenza nella home, tra i segnaposto <!-- OA --> e <!-- /OA -->
+V=[a for a in A if a['scheda']][:6]
+sez=f"""<!-- OA -->
+  <section class="oa" aria-labelledby="h-oa">
+    <picture><source media="(max-width:759px)" srcset="images/oa/hero-m.jpg"><img class="oabg" src="images/oa/hero.jpg" alt=""></picture>
+    <div class="oain">
+      <div class="oat"><span class="tag">La mia etichetta</span><a id="h-oa" class="oan" href="/oppositesattract/">opposites attract</a><a class="btn light" href="/oppositesattract/">Tutti gli artisti</a></div>
+      <div class="oag">"""+''.join(f'<a href="/{a["slug"]}/"><img src="{a["scheda"]}" alt="" width="300" height="300" loading="lazy"><span>{e(a["nome"])}</span></a>' for a in V)+"""</div>
+    </div>
+  </section>
+  <!-- /OA -->"""
+H=R/'index.html'; s=H.read_text(); H.write_text(re.sub(r'<!-- OA -->.*?<!-- /OA -->',lambda m:sez,s,flags=re.S))
