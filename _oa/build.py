@@ -26,8 +26,12 @@ h2{font-weight:400;font-size:26px;letter-spacing:-.01em;margin:0 0 18px}
 .g b{display:block;font-weight:500;line-height:1.25;margin-top:11px}.g span{color:var(--mute);font-size:15px}
 .g a:hover b{color:var(--amber)}
 section.w{padding-top:52px}iframe{border:0;width:100%;border-radius:12px;display:block;margin-bottom:14px}
-footer{margin-top:64px;padding:30px 0 44px;border-top:1px solid var(--line);color:var(--mute);font-size:15px}
+footer{margin-top:64px;padding:0 0 36px;color:var(--mute);font-size:15px}
 footer .bs{gap:4px 22px}footer a{min-height:44px;display:inline-flex;align-items:center}footer a:hover{color:var(--ink)}
+footer .su{display:flex;align-items:center;gap:18px;color:var(--ink);padding:26px 0;margin-bottom:16px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.su img{width:84px;height:84px;border-radius:50%}.su b{display:block;font-weight:400;font-size:clamp(28px,7.4vw,44px);line-height:1.1;letter-spacing:-.02em}.su small{display:block;font-size:16px;color:var(--mute)}.su:hover b{color:var(--amber)}
+footer .su.vo{justify-content:space-between;flex-wrap:wrap;background:linear-gradient(120deg,#F65058,#6a2a48);border:0;padding:24px 22px;clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(100% - 14px));color:#1a0f14}
+.su.vo small{color:#1a0f14}.su.vo:hover b{color:#1a0f14}.su i{font-style:normal;font-size:17px;background:#1a0f14;color:#fbf1ea;padding:13px 22px;border-radius:3px}
 @media(min-width:720px){.g{grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 24px}.g.l{grid-template-columns:repeat(4,minmax(0,1fr))}h2{font-size:32px}}
 '''
 def page(path,title,desc,img,ld,css,body):
@@ -54,8 +58,11 @@ def page(path,title,desc,img,ld,css,body):
 </body>
 </html>
 ''')
-def foot(slug=None):
-    return f'''<footer><div class="w bs"><a href="/oppositesattract/">Opposites Attract</a><a href="{E['bandcamp']}">Bandcamp</a><a href="{E['instagram']}">Instagram</a><a href="/">Home, Valentino Orciuolo</a></div></footer>'''
+# Gerarchia: artista -> opposites attract -> valentinoorciuolo.com (ogni livello rimanda solo a quello sopra)
+def foot(etichetta=False):
+    if etichetta: su='<a class="su vo" href="/"><span><small>L\'etichetta di</small><b>Valentino Orciuolo</b><small>Produttore audio e musicale</small></span><i>Vai al sito</i></a>'
+    else: su='<a class="su" href="/oppositesattract/"><img src="/images/oa/luce0.jpg" alt="" width="84" height="84" loading="lazy"><span><b>opposites attract</b><small>Tutti gli artisti dell\'etichetta</small></span></a>'
+    return f'''<footer><div class="w">{su}<div class="bs"><a href="{E['bandcamp']}">Bandcamp</a><a href="{E['instagram']}">Instagram</a></div></div></footer>'''
 def cover(u): return '/'+(u.get('img') or f"images/oa/{u['c']}.jpg")
 def tiles(L,cls=''): return f'<div class="g{cls}">'+''.join(L)+'</div>'
 SPU='https://open.spotify.com/'
@@ -75,17 +82,16 @@ for a in A:
 .h>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .h:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,6,5,.35),rgba(11,6,5,0) 26%,rgba(11,6,5,.55) 62%,#0b0605)}
 .h .w{position:relative;z-index:2;width:100%;padding-bottom:10px}.h h1{font-size:clamp(50px,13vw,124px);overflow-wrap:anywhere}.h p{font-size:20px;color:var(--mute);margin:10px 0 22px}'''
-    page(a['slug'],f"{a['nome']} · Opposites Attract",a['seo'],foto,ld,css,f'''<nav class="bar"><a href="/">← Home</a><a href="/oppositesattract/"><img src="/images/oa/luce{a['luce']}.jpg" alt="">opposites attract</a></nav>
+    page(a['slug'],f"{a['nome']} · Opposites Attract",a['seo'],foto,ld,css,f'''<nav class="bar"><a href="/oppositesattract/" aria-label="Torna a opposites attract">← <img src="/images/oa/luce{a['luce']}.jpg" alt="">opposites attract</a></nav>
 <header class="h"><img src="/{foto}" alt="" style="object-position:{a['pos'] or '50% 0'}"><div class="w"><h1>{e(a['nome'])}</h1><p>{e(a['tipo'])}</p><div class="bs">{btn}</div></div></header>
 <main>{us}</main>
 {foot()}''')
 cards=[f'<a href="/{a["slug"]}/"><img src="/{a["scheda"] or "images/oa/luce%d.jpg"%a["luce"]}" alt="" width="700" height="700" loading="lazy"><b>{e(a["nome"])}</b><span>{e(a["tipo"])}</span></a>' for a in A]
 ld={'@context':'https://schema.org','@type':'Organization','additionalType':'https://www.wikidata.org/wiki/Q18127','name':'Opposites Attract','url':B+'oppositesattract/','logo':B+'images/oa/luce0.jpg','description':E['seo'],'founder':{'@type':'Person','name':'Valentino Orciuolo','url':B},'location':'Roma','sameAs':[E['bandcamp'],E['instagram']]}
 page('oppositesattract','Opposites Attract, etichetta musicale di Roma',E['seo'],'images/oa/og.jpg',ld,'''.h{position:relative;overflow:hidden;text-align:center}.h>picture img{width:100%;height:clamp(420px,56vw,640px);object-fit:cover;object-position:50% 0}
-.h .w{position:absolute;left:0;right:0;bottom:0;z-index:2}.h h1{font-size:clamp(44px,10.5vw,112px)}.h p{font-size:20px;color:var(--mute);margin:14px auto 24px;max-width:26em}.h .bs{justify-content:center}''',f'''<nav class="bar"><a href="/">← Home</a></nav>
-<header class="h"><picture><source media="(max-width:719px)" srcset="/images/oa/hero-m.jpg"><img src="/images/oa/hero.jpg" alt=""></picture><div class="w"><h1>opposites attract</h1><p>{e(E['descrizione'])}</p><div class="bs"><a class="b p" href="{E['bandcamp']}">Bandcamp</a><a class="b" href="{E['instagram']}">Instagram</a></div></div></header>
+.h .w{position:absolute;left:0;right:0;bottom:0;z-index:2}.h h1{font-size:clamp(44px,10.5vw,112px)}.h p{font-size:20px;color:var(--mute);margin:14px auto 24px;max-width:26em}.h .bs{justify-content:center}''',f'''<header class="h"><picture><source media="(max-width:719px)" srcset="/images/oa/hero-m.jpg"><img src="/images/oa/hero.jpg" alt=""></picture><div class="w"><h1>opposites attract</h1><p>{e(E['descrizione'])}</p><div class="bs"><a class="b p" href="{E['bandcamp']}">Bandcamp</a><a class="b" href="{E['instagram']}">Instagram</a></div></div></header>
 <main><section class="w"><h2>Artisti</h2>{tiles(cards,' l')}</section></main>
-{foot()}''')
+{foot(True)}''')
 (R/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{B+p}</loc></url>' for p in ['','oppositesattract/']+[a['slug']+'/' for a in A])+'</urlset>\n')
 
 # sezione in evidenza nella home, tra i segnaposto <!-- OA --> e <!-- /OA -->
