@@ -55,10 +55,10 @@
       ]
     },
     {
-      "slug": "veggieburger", "nome": "Veggie Burger", "tipo": "Cover lo-fi", "genere": "Lo-fi", "luce": 5,
+      "slug": "veggieburger", "nome": "Veggie Burger", "tipo": "Lo-fi", "genere": "Lo-fi", "luce": 5,
       "foto": "images/band-veggie.jpg", "pos": "50% 50%", "scheda": "images/veggie-v1.jpg",
       "spotify": "2ZvJDPjaGBHtlJgnqRlz1G", "instagram": "", "bandcamp": "https://veggieburger.bandcamp.com",
-      "seo": "Veggie Burger, cover lo-fi strumentali da Roma: Nightcall, Enemy, Levitating, Dynamite, positions e altre.",
+      "seo": "Veggie Burger, lo-fi strumentale da Roma: Nightcall, Enemy, Levitating, Dynamite, positions e altre.",
       "uscite": [
         {"t": "Nightcall", "tipo": "Singolo", "c": "veggie-nightcall", "s": "album/5EsfihA5kFys4RNmoqkotJ"},
         {"t": "Stars Are Blind", "tipo": "Singolo", "c": "veggie-stars", "s": "album/0V9sevQsXaKBMMTcIgUqh1"},
