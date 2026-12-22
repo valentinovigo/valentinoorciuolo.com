@@ -1,0 +1,88 @@
+"""Genera le pagine di Opposites Attract da catalogo.json.  Uso: python3 _oa/build.py
+Per aggiungere un'uscita: copertina in images/oa/, una riga in catalogo.json, poi rilanciare."""
+import json, html, pathlib, re
+R=pathlib.Path(__file__).resolve().parent.parent
+D=json.loads((R/'_oa/catalogo.json').read_text()); E=D['etichetta']; A=D['artisti']
+B='https://valentinoorciuolo.com/'; UM='4b3b395d-b0a5-42c5-b5bf-38885ff62b72'
+e=lambda s: html.escape(s,quote=True)
+CSS='''
+@font-face{font-family:Outfit;src:url(/images/oa/outfit.woff2) format('woff2');font-weight:100 900;font-display:swap}
+:root{--bg:#0b0605;--ink:#fff6ee;--mute:#dcbfae;--line:#43241a;--amber:#f0a45e}
+*{box-sizing:border-box;margin:0}html{background:var(--bg);color-scheme:dark}
+body{color:var(--ink);font:400 17px/1.5 Outfit,'Helvetica Neue',Arial,sans-serif;background:var(--bg);overflow-x:hidden}
+a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
+:focus-visible{outline:3px solid #fff;outline-offset:3px;border-radius:4px}
+.w{max-width:1080px;margin:0 auto;padding:0 20px}
+.bar{position:absolute;z-index:3;top:0;left:0;right:0;display:flex;justify-content:space-between;gap:16px;padding:14px 20px;font-size:15px}
+.bar a{display:inline-flex;align-items:center;gap:9px;min-height:44px;text-shadow:0 1px 10px #0b0605,0 0 3px #0b0605}
+.bar img{width:30px;height:30px;border-radius:50%}
+h1{font-weight:400;letter-spacing:-.025em;line-height:1}
+h2{font-weight:400;font-size:26px;letter-spacing:-.01em;margin:0 0 18px}
+.b{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border:1px solid var(--ink);border-radius:3px}
+.b.p{background:var(--ink);color:#1a0b07}.b:hover{background:var(--amber);border-color:var(--amber);color:#1a0b07}
+.bs{display:flex;flex-wrap:wrap;gap:10px}
+.g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 14px}
+.g a img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:2px}
+.g b{display:block;font-weight:500;line-height:1.25;margin-top:11px}.g span{color:var(--mute);font-size:15px}
+.g a:hover b{color:var(--amber)}
+section.w{padding-top:52px}iframe{border:0;width:100%;border-radius:12px;display:block;margin-bottom:14px}
+footer{margin-top:64px;padding:30px 0 44px;border-top:1px solid var(--line);color:var(--mute);font-size:15px}
+footer .bs{gap:4px 22px}footer a{min-height:44px;display:inline-flex;align-items:center}footer a:hover{color:var(--ink)}
+@media(min-width:720px){.g{grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 24px}.g.l{grid-template-columns:repeat(4,minmax(0,1fr))}h2{font-size:32px}}
+'''
+def page(path,title,desc,img,ld,css,body):
+    u=B+path; out=R/path/'index.html'; out.parent.mkdir(exist_ok=True)
+    out.write_text(f'''<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{e(title)}</title>
+<meta name="description" content="{e(desc)}">
+<link rel="canonical" href="{u}">
+<link rel="icon" href="/images/oa/icona.png">
+<meta property="og:type" content="website"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{u}"><meta property="og:image" content="{B+img}">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{json.dumps(ld,ensure_ascii=False)}</script>
+<link rel="preload" href="/images/oa/outfit.woff2" as="font" type="font/woff2" crossorigin>
+<style>{CSS}{css}</style>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="{UM}"></script>
+</head>
+<body>
+{body}
+<script>document.addEventListener('click',e=>{{const a=e.target.closest('a');if(a&&window.umami)umami.track('link',{{etichetta:a.getAttribute('href')}})}})</script>
+</body>
+</html>
+''')
+def foot(slug=None):
+    return f'''<footer><div class="w bs"><a href="/oppositesattract/">Opposites Attract</a><a href="{E['bandcamp']}">Bandcamp</a><a href="{E['instagram']}">Instagram</a><a href="/">Valentino Orciuolo</a></div></footer>'''
+def cover(u): return '/'+(u.get('img') or f"images/oa/{u['c']}.jpg")
+def tiles(L,cls=''): return f'<div class="g{cls}">'+''.join(L)+'</div>'
+SPU='https://open.spotify.com/'
+for a in A:
+    foto=a['foto'] or 'images/oa/hero.jpg'; bc=a['bandcamp']; sp=a['spotify'] and SPU+'artist/'+a['spotify'] or (a['uscite'] and SPU+a['uscite'][0]['s'])
+    bt=[('Bandcamp',bc)] if bc else []
+    bt+=[('Spotify',sp)]
+    if a['instagram']: bt.append(('Instagram',a['instagram']))
+    btn=''.join(f'<a class="b{" p" if i==0 else ""}" href="{h}">{t}</a>' for i,(t,h) in enumerate(bt))
+    us=''
+    if a['uscite']: us='<section class="w"><h2>Uscite</h2>'+tiles([f'<a href="{SPU+u["s"]}"><img src="{cover(u)}" alt="Copertina di {e(u["t"])}" width="700" height="700" loading="lazy"><b>{e(u["t"])}</b><span>{e(u["tipo"])}</span></a>' for u in a['uscite']])+'</section>'
+    pl=a.get('player') or ([('artist/'+a['spotify'])] if a['spotify'] else [a['uscite'][0]['s']])
+    us+=f'<section class="w"><h2>Ascolta</h2>'+''.join(f'<iframe title="{e(a["nome"])} su Spotify" src="{SPU}embed/{p}?theme=0" height="352" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>' for p in pl)+'</section>'
+    ld={'@context':'https://schema.org','@type':'MusicGroup','name':a['nome'],'url':B+a['slug']+'/','genre':a['genere'],'image':B+foto,'sameAs':[h for t,h in bt if h],
+        'album':[{'@type':'MusicAlbum','name':u['t'],'image':B[:-1]+cover(u),'url':SPU+u['s'],'recordLabel':{'@type':'Organization','name':'Opposites Attract','url':B+'oppositesattract/'}} for u in a['uscite']]}
+    css='''.h{position:relative;min-height:min(74vh,640px);display:flex;align-items:flex-end;overflow:hidden}
+.h>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.h:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,6,5,.35),rgba(11,6,5,0) 26%,rgba(11,6,5,.55) 62%,#0b0605)}
+.h .w{position:relative;z-index:2;width:100%;padding-bottom:10px}.h h1{font-size:clamp(50px,13vw,124px);overflow-wrap:anywhere}.h p{font-size:20px;color:var(--mute);margin:10px 0 22px}'''
+    page(a['slug'],f"{a['nome']} · Opposites Attract",a['seo'],foto,ld,css,f'''<div class="bar"><a href="/oppositesattract/"><img src="/images/oa/luce{a['luce']}.jpg" alt="">opposites attract</a></div>
+<header class="h"><img src="/{foto}" alt="" style="object-position:{a['pos'] or '50% 0'}"><div class="w"><h1>{e(a['nome'])}</h1><p>{e(a['tipo'])}</p><div class="bs">{btn}</div></div></header>
+<main>{us}</main>
+{foot()}''')
+cards=[f'<a href="/{a["slug"]}/"><img src="/{a["scheda"] or "images/oa/luce%d.jpg"%a["luce"]}" alt="" width="700" height="700" loading="lazy"><b>{e(a["nome"])}</b><span>{e(a["tipo"])}</span></a>' for a in A]
+ld={'@context':'https://schema.org','@type':'Organization','additionalType':'https://www.wikidata.org/wiki/Q18127','name':'Opposites Attract','url':B+'oppositesattract/','logo':B+'images/oa/luce0.jpg','description':E['seo'],'founder':{'@type':'Person','name':'Valentino Orciuolo','url':B},'location':'Roma','sameAs':[E['bandcamp'],E['instagram']]}
+page('oppositesattract','Opposites Attract, etichetta musicale di Roma',E['seo'],'images/oa/og.jpg',ld,'''.h{position:relative;overflow:hidden;text-align:center}.h>picture img{width:100%;height:clamp(420px,56vw,640px);object-fit:cover;object-position:50% 0}
+.h .w{position:absolute;left:0;right:0;bottom:0;z-index:2}.h h1{font-size:clamp(44px,10.5vw,112px)}.h p{font-size:20px;color:var(--mute);margin:14px auto 24px;max-width:26em}.h .bs{justify-content:center}''',f'''<header class="h"><picture><source media="(max-width:719px)" srcset="/images/oa/hero-m.jpg"><img src="/images/oa/hero.jpg" alt=""></picture><div class="w"><h1>opposites attract</h1><p>{e(E['descrizione'])}</p><div class="bs"><a class="b p" href="{E['bandcamp']}">Bandcamp</a><a class="b" href="{E['instagram']}">Instagram</a></div></div></header>
+<main><section class="w"><h2>Artisti</h2>{tiles(cards,' l')}</section></main>
+{foot()}''')
+(R/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{B+p}</loc></url>' for p in ['','oppositesattract/']+[a['slug']+'/' for a in A])+'</urlset>\n')
