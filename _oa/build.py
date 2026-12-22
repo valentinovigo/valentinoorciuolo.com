@@ -102,3 +102,19 @@ sez="""<!-- OA -->
   </a>
   <!-- /OA -->"""
 H=R/'index.html'; s=H.read_text(); H.write_text(re.sub(r'<!-- OA -->.*?<!-- /OA -->',lambda m:sez,s,flags=re.S))
+
+# Versione autonoma dell'etichetta (etichetta alla radice, artisti sotto):  python3 _oa/build.py CARTELLA https://indirizzo/
+import sys, shutil
+if len(sys.argv)==3:
+    O=pathlib.Path(sys.argv[1]); N=sys.argv[2]; O.mkdir(parents=True,exist_ok=True); usate=set()
+    for p in ['oppositesattract']+[a['slug'] for a in A]:
+        h=(R/p/'index.html').read_text()
+        h=h.replace('href="/"','href="@@"').replace('href="/oppositesattract/"','href="/"').replace('"founder": {"@type": "Person", "name": "Valentino Orciuolo", "url": "'+B+'"}','"founder": {"@type": "Person", "name": "Valentino Orciuolo", "url": "@@"}')
+        h=h.replace(B+'oppositesattract/',N).replace(B+'oppositesattract',N).replace(B,N).replace('@@',B)
+        usate|=set(re.findall(r'(?<=/)images/[\w./-]+',h))
+        f=O/('' if p=='oppositesattract' else p)/'index.html'; f.parent.mkdir(exist_ok=True); f.write_text(h)
+    for i in usate|{'images/oa/outfit.woff2'}:
+        (O/i).parent.mkdir(parents=True,exist_ok=True); shutil.copy(R/i,O/i)
+    (O/'.nojekyll').write_text('')
+    (O/'robots.txt').write_text(f'User-agent: *\nAllow: /\nSitemap: {N}sitemap.xml\n')
+    (O/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{N+p}</loc></url>' for p in ['']+[a['slug']+'/' for a in A])+'</urlset>\n')
