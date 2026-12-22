@@ -95,14 +95,10 @@ page('oppositesattract','Opposites Attract, etichetta musicale di Roma',E['seo']
 (R/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{B+p}</loc></url>' for p in ['','oppositesattract/']+[a['slug']+'/' for a in A])+'</urlset>\n')
 
 # sezione in evidenza nella home, tra i segnaposto <!-- OA --> e <!-- /OA -->
-V=[a for a in A if a['scheda']][:6]
-sez=f"""<!-- OA -->
-  <section class="oa" aria-labelledby="h-oa">
-    <picture><source media="(max-width:759px)" srcset="images/oa/hero-m.jpg"><img class="oabg" src="images/oa/hero.jpg" alt=""></picture>
-    <div class="oain">
-      <div class="oat"><a id="h-oa" class="oan" href="/oppositesattract/">opposites attract</a><span class="oal">label</span><a class="btn light" href="/oppositesattract/">Tutti gli artisti</a></div>
-      <div class="oag">"""+''.join(f'<a href="/{a["slug"]}/"><img src="{a["scheda"]}" alt="" width="300" height="300" loading="lazy"><span>{e(a["nome"])}</span></a>' for a in V)+"""</div>
-    </div>
-  </section>
+sez="""<!-- OA -->
+  <a class="oa" href="/oppositesattract/">
+    <picture><source media="(max-width:759px)" srcset="images/oa/hero-m.jpg"><img class="oabg" src="images/oa/hero.jpg" alt="" loading="lazy"></picture>
+    <span class="oat"><span class="oan">opposites attract</span><span class="oal">label</span><span class="btn light">Apri</span></span>
+  </a>
   <!-- /OA -->"""
 H=R/'index.html'; s=H.read_text(); H.write_text(re.sub(r'<!-- OA -->.*?<!-- /OA -->',lambda m:sez,s,flags=re.S))
