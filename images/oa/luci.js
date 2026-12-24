@@ -2,7 +2,7 @@
    Luce chiara = play/pausa. Luce sfocata = il brano: tirandola via esce con il suo titolo
    mentre dal lato opposto entra il prossimo, con la sua luce, il suo titolo e la sua musica. */
 {
-const H=document.querySelector('.h'),C=H.querySelector('canvas'),L0=H.querySelector('#l0'),L1=H.querySelector('#l1'),NEXT=H.querySelector('#altro'),HINT=H.querySelector('#aiuto'),SP=H.querySelector('#sp');
+const H=document.querySelector('.h'),C=H.querySelector('canvas'),L0=H.querySelector('#l0'),L1=H.querySelector('#l1'),PREV=H.querySelector('#ind'),NEXT=H.querySelector('#avn'),DITO=H.querySelector('#dito'),HINT=H.querySelector('#aiuto'),SP=H.querySelector('#sp');
 const ART=JSON.parse(document.getElementById('brani').textContent),calm=matchMedia('(prefers-reduced-motion: reduce)');
 const mix=(a,b,t)=>a+(b-a)*t,clamp=(x,a,b)=>Math.min(b,Math.max(a,x)),shuffle=v=>{v=[...v];for(let i=v.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[v[i],v[j]]=[v[j],v[i]]}return v};
 let on=false,W=1,Hh=1,R=60,changed=false;
@@ -14,6 +14,7 @@ function draw(){
   const x=round.shift(); lastA=x; if(!(bag.get(x)||[]).length) bag.set(x,shuffle(x.k));
   const [t,f,p]=bag.get(x).pop(); return {a:x.a,u:x.u,g:x.g,t,f,p:'https://open.spotify.com/track/'+p};
 }
+const hist=[],ahead=[],pull=()=>ahead.pop()||draw();
 let cur=draw(),nxt=draw();
 
 /* ---------- audio ---------- */
@@ -33,18 +34,16 @@ function drop(v,t=.18){ if(!v) return; v.s.onended=null; v.g.gain.setTargetAtTim
 const lead=v=>{ vc=v; v.s.onended=()=>{ if(vc===v&&on) go(-1,0); }; };
 async function begin(){ const me=++turn,x=cur;
   try{ await load(x); if(me!==turn||!on) return; if(!vc) lead(voice(x)); if(window.umami) umami.track('ascolto',{brano:x.a+' - '+x.t}); load(nxt).catch(()=>{}); }
-  catch(e){ if(me===turn){ on=false; label(); HINT.textContent='Il brano non si è caricato. Tocca per riprovare.'; } } }
-let taught=false;
-function play(){ setup(); on=true; ctx.resume(); label(); if(!vc) begin();
-  if(!taught&&!calm.matches){ taught=true; setTimeout(()=>{ if(on&&!drag&&!changed&&!b.in) { const d=Math.sign(b.tx-a.tx)||1; b.vx+=d*R*15; } },2600); } }
-function pause(){ on=false; ctx&&ctx.suspend(); label(); }
+  catch(e){ if(me===turn){ on=false; label(); HINT.lastElementChild.textContent='Non si è caricato, riprova'; } } }
+function play(){ setup(); on=true; H.classList.add('gia'); ctx.resume(); label(); wait=0; due=used?25:2; demo=null; if(!vc) begin(); }
+function pause(){ on=false; wait=0; due=8; demo=null; ctx&&ctx.suspend(); label(); }
 document.addEventListener('visibilitychange',()=>{ if(ctx&&on) document.hidden?ctx.suspend():ctx.resume(); });
 
 /* ---------- titoli: tre etichette che si danno il cambio ---------- */
 let TC,TN,TO; [TC,TN,TO]=H.querySelectorAll('.t');
 function write(el,x){ el.firstElementChild.textContent=x.a; el.firstElementChild.href=x.u; const l=el.lastElementChild; l.firstElementChild.textContent=x.t; l.href=x.p; l.setAttribute('aria-label',x.t+', apri su Spotify'); }
-function label(){ H.classList.toggle('suona',on); L0.setAttribute('aria-label',on?'Metti in pausa':'Ascolta '+cur.a+', '+cur.t); NEXT.hidden=!on; SP.hidden=!(on&&changed); SP.href=cur.p;
-  HINT.hidden=on&&changed; HINT.textContent=on?'Tira via la luce':'Tocca la luce e ascolta'; for(const e of [TN,TO]) e.inert=true; TC.inert=false; }
+function label(){ H.classList.toggle('suona',on); L0.setAttribute('aria-label',on?'Metti in pausa':'Ascolta '+cur.a+', '+cur.t); SP.href=cur.p; HINT.lastElementChild.textContent=on?'Trascina la luce per cambiare brano':changed?'Riprendi':'Ascolta la musica'; HINT.tabIndex=on?-1:0;
+  for(const e of [TN,TO]) e.inert=true; TC.inert=false; }
 const place=(el,x,y,o)=>{ el.style.transform=`translate(${x}px,${y*.45}px)`; el.style.opacity=o; el.style.visibility=o<.02?'hidden':'visible'; };
 
 /* ---------- posizioni ---------- */
@@ -55,28 +54,52 @@ function size(){ W=H.clientWidth; Hh=H.clientHeight; R=Math.min(W*.165,Hh*(W<720
 const far=()=>W*.5+R*1.8;
 
 /* cambio brano: quello che suona esce verso (ux,uy), l'altro entra dal lato opposto */
-function go(ux,uy){
+function go(ux,uy,back){
+  demo=null; wait=0; if(!back) hist.push(cur);
   Object.assign(o,{x:b.x,y:b.y,vx:ux*W*1.9+b.vx,vy:uy*W*1.9+b.vy,tx:b.tx,ty:b.ty,k:1});
   if(n.k<.05){ n.x=n.tx-ux*far(); n.y=n.ty-uy*far()*.6; }
-  const x=n.x,y=n.y; cur=nxt; nxt=draw(); changed=true; [TC,TN,TO]=[TN,TO,TC]; write(TN,nxt); aim(); Object.assign(b,{x,y,vx:0,vy:0,in:true}); n.k=0;
+  const x=n.x,y=n.y; cur=nxt; nxt=pull(); changed=true; [TC,TN,TO]=[TN,TO,TC]; write(TN,nxt); aim(); Object.assign(b,{x,y,vx:0,vy:0,in:true}); n.k=0;
   if(ctx){ drop(vc,.14); vc=null; turn++; if(vn){ const v=vn; vn=null; lead(v); if(window.umami) umami.track('ascolto',{brano:cur.a+' - '+cur.t}); load(nxt).catch(()=>{}); if(!on) play(); } else on?begin():play(); } else play();
   label();
 }
 
+/* freccia indietro: torna davvero al brano di prima */
+function indietro(){ if(hist.length){ if(vn){ drop(vn,.06); vn=null; } ahead.push(nxt,cur); nxt=hist.pop(); write(TN,nxt); aim(); n.k=0; go(1,0,true); } else go(1,0); }
+
+/* ---------- dimostrazione: se nessuno tocca nulla, un dito mostra il gesto ---------- */
+let demo=null,wait=0,due=1.5,used=false,heard=false; const ease=x=>x<0?0:x>1?1:x*x*(3-2*x);
+function mostra(dt){
+  if(!demo){ wait+=dt; if(wait>due&&!drag&&!b.in&&o.k<=0&&!calm.matches){ demo={t:0,on,d:Math.sign(b.tx-a.tx)||1,snd:!heard}; if(on) heard=true; wait=0; due=on?Math.min(40,used?40:Math.max(9,due*1.5)):Math.min(12,due+3); } }
+  if(demo&&(demo.t+=dt)>(demo.on?3.1:1.7)) demo=null;
+  H.classList.toggle('demo',!!demo);
+  if(!demo){ DITO.style.opacity=0; return }
+  const t=demo.t; let x,y,k,giu;
+  if(demo.on){ const m=ease((t-.55)/.95)*(1-ease((t-2.05)/.55)),L=Math.min(R*1.75,(demo.d>0?W-b.tx:b.tx)-34),D=L*m; b.x=b.tx+demo.d*D; b.y=b.ty; b.vx=b.vy=0; x=t>2.05?b.tx+demo.d*L:b.x; y=b.y; k=ease(t/.35)*(1-ease((t-2.05)/.35)); giu=ease((t-.3)/.2)*(1-ease((t-2)/.15)); }
+  else { x=a.x; y=a.y; k=ease(t/.35)*(1-ease((t-1.3)/.4)); giu=ease((t-.45)/.18)*(1-ease((t-.75)/.18)); }
+  DITO.style.opacity=k; DITO.style.transform=`translate(${x-21}px,${y+R*.18}px) scale(${1.12-.17*giu})`; DITO.style.setProperty('--g',giu);
+}
+
 /* ---------- dita ---------- */
 L0.addEventListener('click',()=>on?pause():play());
-L1.addEventListener('pointerdown',e=>{ const q=H.getBoundingClientRect(); drag={id:e.pointerId,ox:b.x-(e.clientX-q.left),oy:b.y-(e.clientY-q.top),x:e.clientX,y:e.clientY,m:false}; L1.setPointerCapture(e.pointerId); });
-L1.addEventListener('pointermove',e=>{ if(!drag||e.pointerId!==drag.id) return;
-  if(!drag.m&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>7){ drag.m=true; b.in=false; o.k=0; }
-  if(drag.m){ const q=H.getBoundingClientRect(); b.x=clamp(e.clientX-q.left+drag.ox,-R*.4,W+R*.4); b.y=clamp(e.clientY-q.top+drag.oy,0,Hh); b.vx=b.vy=0; } });
+/* si può scorrere ovunque nella parte alta, non solo sulla luce */
 let moved=false;
-const up=e=>{ if(!drag||e.pointerId!==drag.id) return; moved=drag.m; drag=null; if(e.type==='pointercancel'){moved=false;return} if(moved){ if(P>.5) go(dx,dy); else if(!on) play(); } };
-L1.addEventListener('pointerup',up); L1.addEventListener('pointercancel',up);
-L1.addEventListener('click',()=>{ if(moved){moved=false;return} on?go(Math.sign(b.tx-a.tx)||1,0):play(); });
-NEXT.addEventListener('click',()=>go(-1,0));
+H.addEventListener('pointerdown',e=>{ moved=false; wait=0; if(demo) demo=null; if(e.button||drag||e.target.closest('.bs')) return;
+  drag={id:e.pointerId,x:e.clientX,y:e.clientY,t:e.timeStamp,m:false}; });
+H.addEventListener('pointermove',e=>{ if(!drag||e.pointerId!==drag.id) return;
+  if(!drag.m&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>7){ drag.m=true; drag.ox=b.x-drag.x; drag.oy=b.y-drag.y; b.in=false; o.k=0; H.classList.add('tira'); try{H.setPointerCapture(e.pointerId)}catch(_){} }
+  if(drag.m){ b.x=clamp(e.clientX+drag.ox,-R*.4,W+R*.4); b.y=clamp(e.clientY+drag.oy,0,Hh); b.vx=b.vy=0; } });
+const up=e=>{ if(!drag||e.pointerId!==drag.id) return; const g=drag; moved=g.m; drag=null; H.classList.remove('tira'); wait=0; if(e.type==='pointercancel'||!moved) return;
+  const x=e.clientX-g.x,y=e.clientY-g.y,l=Math.hypot(x,y),svelto=l>54||l>28&&l/(e.timeStamp-g.t)>.3;
+  if(P>.45||svelto){ used=true; due=25; svelto&&P<=.45?go(x/l,y/l):go(dx,dy); } else if(!on) play(); };
+H.addEventListener('pointerup',up); H.addEventListener('pointercancel',up);
+H.addEventListener('click',e=>{ if(moved){ moved=false; e.preventDefault(); e.stopPropagation(); } },true);
+H.addEventListener('dragstart',e=>e.preventDefault());
+L1.addEventListener('click',()=>on?go(Math.sign(b.tx-a.tx)||1,0):play());
+HINT.addEventListener('click',()=>{ if(!on) play(); else { wait=due=0; } });
+NEXT.addEventListener('click',()=>go(-1,0)); PREV.addEventListener('click',indietro);
 /* chi va su Spotify trova il brano intero: qui la musica si ferma */
 for(const l of [SP,...H.querySelectorAll('.t .s')]) l.addEventListener('click',()=>{ if(window.umami) umami.track('spotify',{brano:cur.a+' - '+cur.t}); if(on) pause(); });
-H.addEventListener('keydown',e=>{ if(e.key==='ArrowRight'||e.key==='ArrowLeft') go(e.key==='ArrowRight'?1:-1,0); });
+H.addEventListener('keydown',e=>{ if(e.key==='ArrowRight'||e.key==='ArrowLeft') e.key==='ArrowRight'?go(-1,0):indietro(); });
 
 /* ---------- immagine ---------- */
 const gl=C.getContext('webgl',{alpha:false,antialias:false,powerPreference:'low-power'}); let U=null;
@@ -115,7 +138,8 @@ let lo=0,hi=0,last=0,seed=0,seen=true;
 function frame(t){
   if(seen) requestAnimationFrame(frame); else {last=0;return}
   if(t-last<15) return; const dt=Math.min(.04,(t-last)/1000||.016),still=calm.matches; last=t;
-  for(const l of [a,b]){ if(l===b&&drag&&drag.m) continue;
+  mostra(dt);
+  for(const l of [a,b]){ if(l===b&&(drag&&drag.m||demo&&demo.on)) continue;
     const w=still?0:R*.06,ph=l===a?0:2.4,x=l.tx+Math.sin(t/2600+ph)*w,y=l.ty+Math.cos(t/3300+ph)*w;
     if(still){l.x=x;l.y=y;continue}
     l.vx+=((x-l.x)*44-l.vx*9)*dt; l.vy+=((y-l.y)*44-l.vy*9)*dt; l.x+=l.vx*dt; l.y+=l.vy*dt; }
@@ -125,8 +149,8 @@ function frame(t){
   const q=b.in?0:P;
   if(!b.in){ n.k=q; const k=far()*(1-.95*q); n.x=n.tx-dx*k; n.y=n.ty-dy*k*.6; }
   if(ctx&&on){
-    if(vc) set(vc,(1-P)*(1-P),1-.45*q);
-    if(q>.06&&nxt.b&&!vn) vn=voice(nxt);
+    const muta=demo&&!demo.snd; if(vc) muta?set(vc,1,1):set(vc,(1-P)*(1-P),1-.45*q);
+    if(!muta&&q>.06&&nxt.b&&!vn) vn=voice(nxt);
     if(vn) q>.02?set(vn,q*q*.8,q*.85):(drop(vn,.06),vn=null);
   }
   L0.style.transform=`translate(${a.x-R}px,${a.y-R}px)`; L1.style.transform=`translate(${b.x-R}px,${b.y-R}px)`;
