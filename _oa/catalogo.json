@@ -7,115 +7,376 @@
   },
   "artisti": [
     {
-      "slug": "rovo", "nome": "rovo", "tipo": "Prodotto da Valentino Orciuolo", "genere": "Alternative", "luce": 1,
-      "foto": "images/rovo-propic.jpg", "pos": "50% 30%", "scheda": "images/rovo-propic.jpg",
-      "spotify": "6vR481Iz8hlWUp6VfM1tT7", "instagram": "https://www.instagram.com/sfasci0/", "bandcamp": "",
+      "slug": "rovo",
+      "angolo": 0.05,
+      "nome": "rovo",
+      "tipo": "Prodotto da Valentino Orciuolo",
+      "genere": "Alternative",
+      "luce": 1,
+      "foto": "images/rovo-propic.jpg",
+      "pos": "50% 30%",
+      "scheda": "images/rovo-propic.jpg",
+      "spotify": "6vR481Iz8hlWUp6VfM1tT7",
+      "instagram": "https://www.instagram.com/sfasci0/",
+      "bandcamp": "",
       "seo": "rovo, canzoni in italiano prodotte a Roma da Valentino Orciuolo. Ascolta «Nel rovo più fitto il frutto più succoso» e le altre uscite.",
       "uscite": [
-        {"t": "Nel rovo più fitto il frutto più succoso", "tipo": "Album", "c": "rovo-2", "s": "album/06DibvOPPsAkeCV0MCthBg"},
-        {"t": "18'59\"", "tipo": "Album", "c": "rovo-19", "s": "album/4L8JYQOphht3FNhqkOY9xh"}
+        {
+          "t": "Nel rovo più fitto il frutto più succoso",
+          "tipo": "Album",
+          "c": "rovo-2",
+          "s": "album/06DibvOPPsAkeCV0MCthBg"
+        },
+        {
+          "t": "18'59\"",
+          "tipo": "Album",
+          "c": "rovo-19",
+          "s": "album/4L8JYQOphht3FNhqkOY9xh"
+        }
       ]
     },
     {
-      "slug": "vigo", "nome": "ViGO", "tipo": "Sadcore, bedroom pop, dream pop", "genere": "Dream pop", "luce": 2,
-      "foto": "images/band-vigo.jpg", "pos": "50% 50%", "scheda": "images/vigo-pisces.jpg",
-      "spotify": "4w5mDHLZIk9vnHU00uImXp", "instagram": "https://www.instagram.com/vigoplays/", "bandcamp": "https://vigoplays.bandcamp.com",
+      "slug": "vigo",
+      "angolo": 0.95,
+      "nome": "ViGO",
+      "tipo": "Sadcore, bedroom pop, dream pop",
+      "genere": "Dream pop",
+      "luce": 2,
+      "foto": "images/band-vigo.jpg",
+      "pos": "50% 50%",
+      "scheda": "images/vigo-pisces.jpg",
+      "spotify": "4w5mDHLZIk9vnHU00uImXp",
+      "instagram": "https://www.instagram.com/vigoplays/",
+      "bandcamp": "https://vigoplays.bandcamp.com",
       "seo": "ViGO, sadcore, bedroom pop e dream pop da Roma. Ascolta «What I learned from Pisces» e tutte le uscite.",
       "uscite": [
-        {"t": "What I learned from Pisces", "tipo": "Album", "c": "vigo-pisces", "s": "album/0DZICT7MxoDSduIeuVANyM"},
-        {"t": "Melting", "tipo": "Con Veggie Burger e fefè", "c": "vigo-melting", "s": "album/5wq7M3eqyY6LJoXhTMmNlo"},
-        {"t": "Solitude", "tipo": "EP", "c": "vigo-solitude", "s": "album/0zNNPHjoOGF1swxqsqhETG"},
-        {"t": "Silence is an Option", "tipo": "Singolo", "c": "vigo-silence", "s": "album/2pXCXzFDAudxBIMZD2IVSl"},
-        {"t": "Umami", "tipo": "EP", "c": "vigo-umami", "s": "album/7w0I9zSXPRe2N2n9yiU1IC"}
+        {
+          "t": "What I learned from Pisces",
+          "tipo": "Album",
+          "c": "vigo-pisces",
+          "s": "album/0DZICT7MxoDSduIeuVANyM"
+        },
+        {
+          "t": "Melting",
+          "tipo": "Con Veggie Burger e fefè",
+          "c": "vigo-melting",
+          "s": "album/5wq7M3eqyY6LJoXhTMmNlo"
+        },
+        {
+          "t": "Solitude",
+          "tipo": "EP",
+          "c": "vigo-solitude",
+          "s": "album/0zNNPHjoOGF1swxqsqhETG"
+        },
+        {
+          "t": "Silence is an Option",
+          "tipo": "Singolo",
+          "c": "vigo-silence",
+          "s": "album/2pXCXzFDAudxBIMZD2IVSl"
+        },
+        {
+          "t": "Umami",
+          "tipo": "EP",
+          "c": "vigo-umami",
+          "s": "album/7w0I9zSXPRe2N2n9yiU1IC"
+        }
       ]
     },
     {
-      "slug": "vnll", "nome": "VNLL", "tipo": "Post punk, Roma", "genere": "Post-punk", "luce": 3,
-      "foto": "images/band-vnll.jpg", "pos": "50% 50%", "scheda": "images/oa/vnll-halo.jpg",
-      "spotify": "3DYbQY2FHrrSNPN85pP587", "instagram": "", "bandcamp": "",
+      "slug": "vnll",
+      "angolo": -0.62,
+      "nome": "VNLL",
+      "tipo": "Post punk, Roma",
+      "genere": "Post-punk",
+      "luce": 3,
+      "foto": "images/band-vnll.jpg",
+      "pos": "50% 50%",
+      "scheda": "images/oa/vnll-halo.jpg",
+      "spotify": "3DYbQY2FHrrSNPN85pP587",
+      "instagram": "",
+      "bandcamp": "",
       "seo": "VNLL, band post punk di Roma. Ascolta Порно и пудинг, TeVesa, Chromdioxid, Carbo, C-Ring, Halo e First Kill.",
       "uscite": [
-        {"t": "Порно и пудинг", "tipo": "Singolo", "c": "vnll-porno", "s": "album/549uEMooUb5OW0CQALiXvF"},
-        {"t": "TeVesa", "tipo": "Singolo", "c": "vnll-tevesa", "s": "album/4QpahzuUBzZ4lRLhBoo39G"},
-        {"t": "Chromdioxid", "tipo": "Singolo", "c": "vnll-chromdioxid", "s": "album/3g3Ea8Q24j3OjVlbDTFBDG"},
-        {"t": "Carbo", "tipo": "Singolo", "c": "vnll-carbo", "s": "album/18nNduXfJQAGGVExFuQ7N6"},
-        {"t": "C-Ring", "tipo": "Singolo", "c": "vnll-cring", "s": "album/0XwgwF9RNm6TXGLhvXZAp1"},
-        {"t": "Halo", "tipo": "Singolo", "c": "vnll-halo", "s": "album/1EyY9Vo0P4MrEv2T0IhHp8"},
-        {"t": "First Kill", "tipo": "Singolo", "c": "vnll-firstkill", "s": "album/4DhJ3dVHXRoH0aRU0RUZ4J"}
+        {
+          "t": "Порно и пудинг",
+          "tipo": "Singolo",
+          "c": "vnll-porno",
+          "s": "album/549uEMooUb5OW0CQALiXvF"
+        },
+        {
+          "t": "TeVesa",
+          "tipo": "Singolo",
+          "c": "vnll-tevesa",
+          "s": "album/4QpahzuUBzZ4lRLhBoo39G"
+        },
+        {
+          "t": "Chromdioxid",
+          "tipo": "Singolo",
+          "c": "vnll-chromdioxid",
+          "s": "album/3g3Ea8Q24j3OjVlbDTFBDG"
+        },
+        {
+          "t": "Carbo",
+          "tipo": "Singolo",
+          "c": "vnll-carbo",
+          "s": "album/18nNduXfJQAGGVExFuQ7N6"
+        },
+        {
+          "t": "C-Ring",
+          "tipo": "Singolo",
+          "c": "vnll-cring",
+          "s": "album/0XwgwF9RNm6TXGLhvXZAp1"
+        },
+        {
+          "t": "Halo",
+          "tipo": "Singolo",
+          "c": "vnll-halo",
+          "s": "album/1EyY9Vo0P4MrEv2T0IhHp8"
+        },
+        {
+          "t": "First Kill",
+          "tipo": "Singolo",
+          "c": "vnll-firstkill",
+          "s": "album/4DhJ3dVHXRoH0aRU0RUZ4J"
+        }
       ]
     },
     {
-      "slug": "slowdrift", "nome": "Sløwdrift", "tipo": "Ambient", "genere": "Ambient", "luce": 4,
-      "foto": "images/band-slow.jpg", "pos": "50% 35%", "scheda": "images/slow-a.jpg",
-      "spotify": "6maeKqZLfzYUZweK2YZoJM", "instagram": "", "bandcamp": "",
+      "slug": "slowdrift",
+      "angolo": 2.55,
+      "nome": "Sløwdrift",
+      "tipo": "Ambient",
+      "genere": "Ambient",
+      "luce": 4,
+      "foto": "images/band-slow.jpg",
+      "pos": "50% 35%",
+      "scheda": "images/slow-a.jpg",
+      "spotify": "6maeKqZLfzYUZweK2YZoJM",
+      "instagram": "",
+      "bandcamp": "",
       "seo": "Sløwdrift (Slowdrift), musica ambient da Roma. Ascolta «what happens next» e «insomnia.».",
       "uscite": [
-        {"t": "what happens next", "tipo": "Singolo", "img": "images/slow-a.jpg", "s": "album/0orTS5iNmkR5lzvXx9lIzl"},
-        {"t": "insomnia.", "tipo": "Singolo", "img": "images/slow-f.jpg", "s": "album/4DkHKueUmgXJRnnJ46BOUo"}
+        {
+          "t": "what happens next",
+          "tipo": "Singolo",
+          "img": "images/slow-a.jpg",
+          "s": "album/0orTS5iNmkR5lzvXx9lIzl"
+        },
+        {
+          "t": "insomnia.",
+          "tipo": "Singolo",
+          "img": "images/slow-f.jpg",
+          "s": "album/4DkHKueUmgXJRnnJ46BOUo"
+        }
       ]
     },
     {
-      "slug": "veggieburger", "nome": "Veggie Burger", "tipo": "Lo-fi", "genere": "Lo-fi", "luce": 5,
-      "foto": "images/band-veggie.jpg", "pos": "50% 50%", "scheda": "images/veggie-v1.jpg",
-      "spotify": "2ZvJDPjaGBHtlJgnqRlz1G", "instagram": "https://www.instagram.com/veggieburgerlofi/", "bandcamp": "https://veggieburger.bandcamp.com",
+      "slug": "veggieburger",
+      "nome": "Veggie Burger",
+      "tipo": "Lo-fi",
+      "genere": "Lo-fi",
+      "luce": 5,
+      "foto": "images/band-veggie.jpg",
+      "pos": "50% 50%",
+      "scheda": "images/veggie-v1.jpg",
+      "spotify": "2ZvJDPjaGBHtlJgnqRlz1G",
+      "instagram": "https://www.instagram.com/veggieburgerlofi/",
+      "bandcamp": "https://veggieburger.bandcamp.com",
       "seo": "Veggie Burger, lo-fi strumentale da Roma: Nightcall, Enemy, Levitating, Dynamite, positions e altre.",
       "uscite": [
-        {"t": "Nightcall", "tipo": "Singolo", "c": "veggie-nightcall", "s": "album/5EsfihA5kFys4RNmoqkotJ"},
-        {"t": "Stars Are Blind", "tipo": "Singolo", "c": "veggie-stars", "s": "album/0V9sevQsXaKBMMTcIgUqh1"},
-        {"t": "Enemy", "tipo": "Singolo", "c": "veggie-enemy", "s": "album/3Shmv62ktFkcUKxCjFyk0L"},
-        {"t": "Levitating", "tipo": "Singolo", "c": "veggie-levitating", "s": "album/1sbtXJ3vwjIshE0BE6JsdF"},
-        {"t": "Dynamite", "tipo": "Singolo", "c": "veggie-dynamite", "s": "album/7I5eUcQNkyaZS5qu6g4FYQ"},
-        {"t": "Let's Love", "tipo": "Singolo", "c": "veggie-letslove", "s": "album/56kDHPdB7LjpFVWmRXyMuo"},
-        {"t": "Monster", "tipo": "Singolo", "c": "veggie-monster", "s": "album/2sHZlAb2L36RO1dMUXjiiL"},
-        {"t": "Save Your Tears", "tipo": "Singolo", "c": "veggie-saveyourtears", "s": "album/38OZT02DIZsM2DSZiL5YZT"},
-        {"t": "positions", "tipo": "Singolo", "c": "veggie-positions", "s": "album/6gPvmZdipUrHs615CTJvIi"}
-      ]
+        {
+          "t": "Nightcall",
+          "tipo": "Singolo",
+          "c": "veggie-nightcall",
+          "s": "album/5EsfihA5kFys4RNmoqkotJ"
+        },
+        {
+          "t": "Stars Are Blind",
+          "tipo": "Singolo",
+          "c": "veggie-stars",
+          "s": "album/0V9sevQsXaKBMMTcIgUqh1"
+        },
+        {
+          "t": "Enemy",
+          "tipo": "Singolo",
+          "c": "veggie-enemy",
+          "s": "album/3Shmv62ktFkcUKxCjFyk0L"
+        },
+        {
+          "t": "Levitating",
+          "tipo": "Singolo",
+          "c": "veggie-levitating",
+          "s": "album/1sbtXJ3vwjIshE0BE6JsdF"
+        },
+        {
+          "t": "Dynamite",
+          "tipo": "Singolo",
+          "c": "veggie-dynamite",
+          "s": "album/7I5eUcQNkyaZS5qu6g4FYQ"
+        },
+        {
+          "t": "Let's Love",
+          "tipo": "Singolo",
+          "c": "veggie-letslove",
+          "s": "album/56kDHPdB7LjpFVWmRXyMuo"
+        },
+        {
+          "t": "Monster",
+          "tipo": "Singolo",
+          "c": "veggie-monster",
+          "s": "album/2sHZlAb2L36RO1dMUXjiiL"
+        },
+        {
+          "t": "Save Your Tears",
+          "tipo": "Singolo",
+          "c": "veggie-saveyourtears",
+          "s": "album/38OZT02DIZsM2DSZiL5YZT"
+        },
+        {
+          "t": "positions",
+          "tipo": "Singolo",
+          "c": "veggie-positions",
+          "s": "album/6gPvmZdipUrHs615CTJvIi"
+        }
+      ],
+      "angolo": 3.0
     },
     {
-      "slug": "colonnesonore", "nome": "Valentino Orciuolo", "tipo": "Colonne sonore", "genere": "Soundtrack", "luce": 6,
-      "foto": "images/latana-ost.jpg", "pos": "50% 60%", "scheda": "images/latana-ost.jpg",
-      "spotify": "1GWLz1IcyFPKQ8ZSgAXTHb", "instagram": "https://www.instagram.com/vigoplays/", "bandcamp": "",
+      "slug": "colonnesonore",
+      "angolo": -2.6,
+      "nome": "Valentino Orciuolo",
+      "tipo": "Colonne sonore",
+      "genere": "Soundtrack",
+      "luce": 6,
+      "foto": "images/latana-ost.jpg",
+      "pos": "50% 60%",
+      "scheda": "images/latana-ost.jpg",
+      "spotify": "1GWLz1IcyFPKQ8ZSgAXTHb",
+      "instagram": "https://www.instagram.com/vigoplays/",
+      "bandcamp": "",
       "seo": "Le colonne sonore di Valentino Orciuolo: La Tana, Tartuca, Comunque Bene, Little Hole e /ma·tri·mò·nio/.",
       "uscite": [
-        {"t": "Tartuca", "tipo": "Colonna sonora", "img": "images/short-tartuca.jpg", "s": "album/5fSkPm4i0DgCOwwpdebjwC"},
-        {"t": "Comunque Bene", "tipo": "Colonna sonora", "img": "images/short-comunquebene.jpg", "s": "album/4f24hHETSlHXTgJ4PNbdIq"},
-        {"t": "Little Hole", "tipo": "Colonna sonora", "img": "images/short-littlehole.jpg", "s": "album/52JKWdWjUbnQVgayy5Lw5w"},
-        {"t": "/ma·tri·mò·nio/", "tipo": "Colonna sonora", "img": "images/short-matrimonio.jpg", "s": "album/40CgNAlChSDhDVmMvf2gjP"},
-        {"t": "La Tana", "tipo": "Colonna sonora", "img": "images/latana-ost.jpg", "s": "album/1IVOX7bZTT0qxfQGIygrEj"}
+        {
+          "t": "Tartuca",
+          "tipo": "Colonna sonora",
+          "img": "images/short-tartuca.jpg",
+          "s": "album/5fSkPm4i0DgCOwwpdebjwC"
+        },
+        {
+          "t": "Comunque Bene",
+          "tipo": "Colonna sonora",
+          "img": "images/short-comunquebene.jpg",
+          "s": "album/4f24hHETSlHXTgJ4PNbdIq"
+        },
+        {
+          "t": "Little Hole",
+          "tipo": "Colonna sonora",
+          "img": "images/short-littlehole.jpg",
+          "s": "album/52JKWdWjUbnQVgayy5Lw5w"
+        },
+        {
+          "t": "/ma·tri·mò·nio/",
+          "tipo": "Colonna sonora",
+          "img": "images/short-matrimonio.jpg",
+          "s": "album/40CgNAlChSDhDVmMvf2gjP"
+        },
+        {
+          "t": "La Tana",
+          "tipo": "Colonna sonora",
+          "img": "images/latana-ost.jpg",
+          "s": "album/1IVOX7bZTT0qxfQGIygrEj"
+        }
       ]
     },
     {
-      "slug": "lemalelingue", "nome": "Le Malelingue", "tipo": "Prodotto da Valentino Orciuolo", "genere": "Pop", "luce": 1,
-      "foto": "images/oa/male-darling.jpg", "pos": "50% 50%", "scheda": "images/oa/male-darling.jpg",
-      "spotify": "4BmYMkGIX9Ym385VzJL9x2", "instagram": "", "bandcamp": "",
+      "slug": "lemalelingue",
+      "angolo": 0.45,
+      "nome": "Le Malelingue",
+      "tipo": "Prodotto da Valentino Orciuolo",
+      "genere": "Pop",
+      "luce": 1,
+      "foto": "images/oa/male-darling.jpg",
+      "pos": "50% 50%",
+      "scheda": "images/oa/male-darling.jpg",
+      "spotify": "4BmYMkGIX9Ym385VzJL9x2",
+      "instagram": "",
+      "bandcamp": "",
       "seo": "Le Malelingue: ascolta «Darling» con Adèl Tirant e «Money Poo».",
       "uscite": [
-        {"t": "Darling", "tipo": "Con Adèl Tirant", "c": "male-darling", "s": "album/10SYvIhzZxtlA2w9sqRMP2"},
-        {"t": "Money Poo", "tipo": "Singolo", "c": "male-moneypoo", "s": "album/2xYY52QXJvCqSFEkvsPIDc"}
+        {
+          "t": "Darling",
+          "tipo": "Con Adèl Tirant",
+          "c": "male-darling",
+          "s": "album/10SYvIhzZxtlA2w9sqRMP2"
+        },
+        {
+          "t": "Money Poo",
+          "tipo": "Singolo",
+          "c": "male-moneypoo",
+          "s": "album/2xYY52QXJvCqSFEkvsPIDc"
+        }
       ]
     },
     {
-      "slug": "studiofragment", "nome": "Studio Fragment", "tipo": "Elettronica", "genere": "Electronic", "luce": 2,
-      "foto": "images/oa/frag-four.jpg", "pos": "50% 60%", "scheda": "images/oa/frag-four.jpg",
-      "spotify": "", "instagram": "", "bandcamp": "",
+      "slug": "studiofragment",
+      "angolo": 2.1,
+      "nome": "Studio Fragment",
+      "tipo": "Elettronica",
+      "genere": "Electronic",
+      "luce": 2,
+      "foto": "images/oa/frag-four.jpg",
+      "pos": "50% 60%",
+      "scheda": "images/oa/frag-four.jpg",
+      "spotify": "",
+      "instagram": "",
+      "bandcamp": "",
       "seo": "Studio Fragment, musica elettronica: ascolta l'EP «Four Exposures».",
       "uscite": [
-        {"t": "Four Exposures", "tipo": "EP", "c": "frag-four", "s": "album/0xZmxfQQbgMoENqpiV58Qj"}
+        {
+          "t": "Four Exposures",
+          "tipo": "EP",
+          "c": "frag-four",
+          "s": "album/0xZmxfQQbgMoENqpiV58Qj"
+        }
       ]
     },
     {
-      "slug": "paolotesta", "nome": "Paolo Testa", "tipo": "Pianoforte", "genere": "Piano", "luce": 3,
-      "foto": "", "pos": "", "scheda": "",
-      "spotify": "6C1IyzlpCIBvoGEV6mjWDc", "instagram": "", "bandcamp": "",
+      "slug": "paolotesta",
+      "nome": "Paolo Testa",
+      "tipo": "Pianoforte",
+      "genere": "Piano",
+      "luce": 3,
+      "foto": "",
+      "pos": "",
+      "scheda": "",
+      "spotify": "6C1IyzlpCIBvoGEV6mjWDc",
+      "instagram": "",
+      "bandcamp": "",
       "seo": "Paolo Testa, musica per pianoforte: ascolta l'album «Piano #1».",
-      "uscite": [], "player": ["album/7qnY3vRTTdfMawMNzFhcPV"]
+      "uscite": [],
+      "player": [
+        "album/7qnY3vRTTdfMawMNzFhcPV"
+      ]
     },
     {
-      "slug": "dieciunitasonanti", "nome": "Dieciunitàsonanti", "tipo": "Rock, Roma", "genere": "Rock", "luce": 4,
-      "foto": "", "pos": "", "scheda": "",
-      "spotify": "0yHDsPDnVoRbnkhPYDVLWd", "instagram": "", "bandcamp": "",
+      "slug": "dieciunitasonanti",
+      "nome": "Dieciunitàsonanti",
+      "tipo": "Rock, Roma",
+      "genere": "Rock",
+      "luce": 4,
+      "foto": "",
+      "pos": "",
+      "scheda": "",
+      "spotify": "0yHDsPDnVoRbnkhPYDVLWd",
+      "instagram": "",
+      "bandcamp": "",
       "seo": "Dieciunitàsonanti, rock da Roma: ascolta «Dove», «La Cura Migliore» e «Manuale d'ascesa e caduta».",
-      "uscite": [], "player": ["album/7x86H2n1hZ47o0OECMZdiy", "album/351t0HenIKb3VeVIeTa77l", "album/5E5UNwQgeglv5RS7F66MNc"]
+      "uscite": [],
+      "player": [
+        "album/7x86H2n1hZ47o0OECMZdiy",
+        "album/351t0HenIKb3VeVIeTa77l",
+        "album/5E5UNwQgeglv5RS7F66MNc"
+      ]
     }
   ]
 }
